@@ -1,0 +1,18 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        x:Class="Media_Player.Views.SelectPlaylistWindow"
+        ShowInTaskbar="False"
+        CanResize="False"
+        Background="{DynamicResource BackgroundBrush}"
+        Title="Select a playlist to load" Height="138" Width="300" Icon="avares://Media Player/Assets/playlist_go.png">
+    <Viewbox>
+        <Grid Width="300" Height="138">
+            <ComboBox x:Name="playlist_selector_box" Width="300" Margin="0, 20, 0, 0"/>
+            <Button x:Name="confirm_btn" IsDefault="True" Content="Confirm" Background="LimeGreen" Click="Confirm_btn_OnClick" Width="270" VerticalAlignment="Center" FontFamily="Arial" FontSize="12" Margin="15,73,0,38"/>
+            <Button x:Name="cancel_btn" IsCancel="True" Content="Cancel" Background="Red" Click="Cancel_btn_OnClick" FontFamily="Arial" Width="270" VerticalAlignment="Center" FontSize="12" Margin="15,104,0,10"/>
+        </Grid>
+    </Viewbox>
+</Window>

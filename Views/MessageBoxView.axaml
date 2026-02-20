@@ -1,0 +1,27 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" Width="350" Height="150"
+        Topmost="True"
+        x:Class="Media_Player.Views.MessageBoxView"
+        Background="{DynamicResource BackgroundBrush}"
+        Foreground="{DynamicResource ForegroundBrush}"
+        CanMaximize="False"
+        CanMinimize="True"
+        ShowInTaskbar="False"
+        CanResize="False"
+        Title="No title">
+    <Grid>
+        <StackPanel Orientation="Horizontal">
+            <Image x:Name="MessageBoxImage" Source="/Assets/MessageBox/info.png" Width="48" Height="48"></Image>
+            <TextBlock x:Name="MessageBoxContents" FontFamily="Arial" FontSize="12.5" Margin="10, 65, 0, 0">Messagebox Text</TextBlock>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Center">
+            <Button x:Name="ok_btn" Click="Ok_btn_OnClick" Width="60" Height="25" Padding="18, 3.5" Background="Blue" Foreground="White">OK</Button>
+            <Button x:Name="yes_btn" Click="Yes_btn_OnClick" Width="60" Height="25" Padding="15, 3.5" Background="Blue" Foreground="White">Yes</Button>
+            <Button x:Name="no_btn" Click="No_btn_OnClick" Width="60" Height="25" Padding="18, 3.5" Background="Blue" Foreground="White">No</Button>
+            <Button x:Name="cancel_btn" Click="Cancel_btn_OnClick" Width="100" Height="25" Padding="25, 3.5" Background="Blue" Foreground="White">Cancel</Button>
+        </StackPanel>
+    </Grid>
+</Window>

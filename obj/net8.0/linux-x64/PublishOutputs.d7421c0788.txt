@@ -1,0 +1,42 @@
+/home/alex/Downloads/Media Player
+/home/alex/Downloads/Media Player.dll
+/home/alex/Downloads/Media Player.runtimeconfig.json
+/home/alex/Downloads/Media Player.pdb
+/home/alex/Downloads/Avalonia.Base.dll
+/home/alex/Downloads/Avalonia.Controls.dll
+/home/alex/Downloads/Avalonia.DesignerSupport.dll
+/home/alex/Downloads/Avalonia.Dialogs.dll
+/home/alex/Downloads/Avalonia.Markup.Xaml.dll
+/home/alex/Downloads/Avalonia.Markup.dll
+/home/alex/Downloads/Avalonia.Metal.dll
+/home/alex/Downloads/Avalonia.MicroCom.dll
+/home/alex/Downloads/Avalonia.OpenGL.dll
+/home/alex/Downloads/Avalonia.Vulkan.dll
+/home/alex/Downloads/Avalonia.dll
+/home/alex/Downloads/Avalonia.Desktop.dll
+/home/alex/Downloads/Avalonia.Fonts.Inter.dll
+/home/alex/Downloads/Avalonia.FreeDesktop.dll
+/home/alex/Downloads/Avalonia.Native.dll
+/home/alex/Downloads/Avalonia.Remote.Protocol.dll
+/home/alex/Downloads/Avalonia.Skia.dll
+/home/alex/Downloads/Avalonia.Themes.Fluent.dll
+/home/alex/Downloads/Avalonia.Win32.Automation.dll
+/home/alex/Downloads/Avalonia.Win32.dll
+/home/alex/Downloads/Avalonia.X11.dll
+/home/alex/Downloads/CommunityToolkit.Mvvm.dll
+/home/alex/Downloads/DiscordRPC.dll
+/home/alex/Downloads/HarfBuzzSharp.dll
+/home/alex/Downloads/ManagedBass.dll
+/home/alex/Downloads/MicroCom.Runtime.dll
+/home/alex/Downloads/Microsoft.Data.Sqlite.dll
+/home/alex/Downloads/Newtonsoft.Json.dll
+/home/alex/Downloads/SkiaSharp.dll
+/home/alex/Downloads/SQLitePCLRaw.batteries_v2.dll
+/home/alex/Downloads/SQLitePCLRaw.core.dll
+/home/alex/Downloads/SQLitePCLRaw.provider.e_sqlite3.dll
+/home/alex/Downloads/System.IO.Pipelines.dll
+/home/alex/Downloads/Tmds.DBus.Protocol.dll
+/home/alex/Downloads/libHarfBuzzSharp.so
+/home/alex/Downloads/libSkiaSharp.so
+/home/alex/Downloads/libe_sqlite3.so
+/home/alex/Downloads/Media Player.deps.json

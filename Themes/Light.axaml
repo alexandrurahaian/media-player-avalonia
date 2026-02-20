@@ -1,0 +1,16 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Design.PreviewWith>
+        <Border Padding="20">
+            <!-- Add Controls for Previewer Here -->
+        </Border>
+    </Design.PreviewWith>
+
+    <!-- Add Styles Here -->
+    <Style>
+        <Style.Resources>
+            <SolidColorBrush x:Key="BackgroundBrush" Color="#e8e8e8"></SolidColorBrush>
+            <SolidColorBrush x:Key="ForegroundBrush" Color="Black"></SolidColorBrush>
+        </Style.Resources>
+    </Style>
+</Styles>

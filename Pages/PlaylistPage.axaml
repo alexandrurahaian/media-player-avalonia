@@ -1,0 +1,82 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignHeight="450" d:DesignWidth="800"
+             x:Name="playlist_page_display"
+             Background="{DynamicResource BackgroundBrush}"
+             KeyDown="InputElement_OnKeyDown"
+             x:Class="Media_Player.Pages.PlaylistPage">
+    <Viewbox Stretch="Uniform">
+        <Grid Height="450" Width="800">
+            <TextBlock x:Name="selected_playlist_display" TextWrapping="NoWrap" FontFamily="Arial" Foreground="{DynamicResource ForegroundBrush}" FontSize="14" Margin="18,35,662,396">Current: none</TextBlock>
+            <StackPanel Orientation="Horizontal" x:Name="current_playlist_btn_panel" Margin="143,35,297,396">
+                <Button x:Name="edit_selected_playlist_btn" FontFamily="Arial" Click="Edit_selected_playlist_btn_OnClick" FontSize="12" Background="Orange" Height="25" Width="92">Edit selected</Button>
+                <Button x:Name="remove_selected_playlist_btn" FontFamily="Arial" Click="Remove_selected_playlist_btn_OnClick" FontSize="11" Background="Red" Height="25" Width="105" Margin="35, 0, 0, 0">Remove selected</Button>
+                <Button x:Name="load_selected_playlist_btn" FontFamily="Arial" Click="Load_selected_playlist_btn_OnClick" FontSize="11" Background="Green" Height="25" Width="92" Margin="35, 0, 0, 0">Load selected</Button>
+            </StackPanel>
+            <ListBox x:Name="current_playlists" SelectionChanged="Current_playlists_OnSelectionChanged" Background="{DynamicResource BackgroundBrush}" Margin="0,69,311,139">
+                <ListBox.ItemContainerTheme>
+                    <ControlTheme TargetType="ListBoxItem">
+                        <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}"/>
+                    </ControlTheme>
+                </ListBox.ItemContainerTheme>
+            </ListBox>
+            <StackPanel x:Name="playlist_creator_panel" Orientation="Vertical" Margin="18,323,311,0">
+                <Label Foreground="{DynamicResource ForegroundBrush}" FontFamily="Arial" FontSize="13" Height="24">Create playlist:</Label>
+                <StackPanel Orientation="Horizontal" Height="25">
+                    <Label Foreground="{DynamicResource ForegroundBrush}" FontFamily="Arial" FontSize="10" Height="19">Name:</Label>
+                    <TextBox Foreground="{DynamicResource ForegroundBrush}" Background="{DynamicResource BackgroundBrush}"  AcceptsReturn="False" x:Name="playlist_name_box" TextChanged="Playlist_name_box_OnTextChanged" FontSize="10" FontFamily="Arial" Height="18" Width="428"/>
+                </StackPanel>
+                <StackPanel Height="26" Orientation="Horizontal">
+                    <Label
+                        Foreground="{DynamicResource ForegroundBrush}"
+                        FontFamily="Arial"
+                        FontSize="10"
+                        VerticalAlignment="Center">
+                        Add items from:
+                    </Label>
+
+                    <RadioButton
+                        x:Name="folder_file_radio_btn"
+                        Foreground="{DynamicResource ForegroundBrush}"
+                        FontFamily="Arial"
+                        FontSize="10"
+                        Click="Folder_file_radio_btn_OnClick">
+                        Folder or file
+                    </RadioButton>
+
+                    <RadioButton
+                        x:Name="use_opened_folder_radio_btn"
+                        Foreground="{DynamicResource ForegroundBrush}"
+                        FontFamily="Arial"
+                        FontSize="10"
+                        IsChecked="True"
+                        Margin="15, 0, 0, 0"
+                        Click="Use_opened_folder_radio_btn_OnClick">
+                        Use already opened folder/files
+                    </RadioButton>
+                </StackPanel>
+                <StackPanel x:Name="select_file_panel" IsVisible="False" Orientation="Horizontal" Height="23">
+                    <Button x:Name="select_files_btn" FontFamily="Arial" FontSize="14" Padding="100, 0, 0, 0" Click="Select_files_btn_OnClick" Background="Orange" IsVisible="True" Width="280" Margin="0, 0, 20, 0" Height="20">Select files</Button>
+                    <RadioButton Foreground="{DynamicResource ForegroundBrush}" x:Name="file_select_radio_btn" IsChecked="True" Click="File_select_radio_btn_OnClick" FontFamily="Arial" FontSize="10" Margin="0, 0, 0, 0">File</RadioButton>
+                    <RadioButton Foreground="{DynamicResource ForegroundBrush}" x:Name="folder_select_radio_btn" Click="Folder_select_radio_btn_OnClick" FontFamily="Arial" FontSize="10" Margin="5, 0, 0, 0">Folder</RadioButton>
+                </StackPanel>
+                <Button x:Name="create_playlist_btn" FontFamily="Arial" FontSize="13" Click="Create_playlist_btn_OnClick" Margin="5, 0, 0, 0" IsEnabled="False" Background="Lime">Create playlist</Button>
+            </StackPanel>
+            <TextBlock x:Name="count_display" Foreground="{DynamicResource ForegroundBrush}" FontFamily="Arial" TextAlignment="Center" FontSize="16" Margin="503,39,5,391">Selected files: 0</TextBlock>
+            <StackPanel x:Name="opened_list_btn_controlpanel" Orientation="Horizontal" Margin="508,69,10,364">
+                <Button x:Name="select_all_btn" FontFamily="Arial" FontSize="12" Click="Select_all_btn_OnClick" Background="LightBlue" Width="123" Height="24">Select all</Button>
+                <Button x:Name="deselect_all_btn" FontFamily="Arial" Width="123" Click="Deselect_all_btn_OnClick" Background="LightBlue" Height="24" Margin="36,0,0,0" FontSize="12" Content="Deselect all"/>
+            </StackPanel>
+            <ListBox x:Name="opened_files_list" Background="{DynamicResource BackgroundBrush}" SelectionChanged="Opened_files_list_OnSelectionChanged" Margin="508,91,10,10" SelectionMode="Multiple">
+                <ListBox.ItemContainerTheme>
+                    <ControlTheme TargetType="ListBoxItem">
+                        <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}"/>
+                    </ControlTheme>
+                </ListBox.ItemContainerTheme>
+            </ListBox>
+        </Grid>
+    </Viewbox>
+</UserControl>

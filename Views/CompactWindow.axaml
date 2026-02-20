@@ -1,0 +1,87 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:sys="using:System"
+        mc:Ignorable="d"
+        x:Class="Media_Player.Views.CompactWindow"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaChromeHints="NoChrome"
+        ExtendClientAreaTitleBarHeightHint="-1"
+        Closed="TopLevel_OnClosed"
+        Icon="avares://Media Player/Assets/media_player.ico"
+        Background="{DynamicResource BackgroundBrush}"
+        Title="(Compact) Media Player (Compact)" Height="250" Width="450">
+    
+        
+        <Viewbox Stretch="Uniform">
+                <Grid Height="80" Width="180" VerticalAlignment="Bottom">
+                        <TextBlock x:Name="song_title" Foreground="{DynamicResource ForegroundBrush}" Text="No song currently playing" TextAlignment="Center" FontSize="8.5" FontFamily="Arial" Margin="0,5,0,64"/>
+                        <TextBlock x:Name="current_playlist" Foreground="{DynamicResource ForegroundBrush}" Text="No playlist" TextAlignment="Center" FontSize="6.5" FontFamily="Arial" Margin="0,16,0,54"/>
+                        <TextBlock x:Name="next_song_display" Foreground="{DynamicResource ForegroundBrush}" Text="Next song: unknown" TextAlignment="Center" FontSize="6.5" FontFamily="Arial" Margin="0,26,0,45"/>
+                        <StackPanel x:Name="volume_panel" Orientation="Horizontal" Margin="0,40,0,30">
+                                <TextBlock x:Name="volume_display" Foreground="{DynamicResource ForegroundBrush}" Text="Volume: 15" TextAlignment="Center" FontFamily="Arial" FontSize="4.5" Height="5" Width="28"/>
+                                <Slider x:Name="volume_bar" Minimum="0" Maximum="100" ValueChanged="Volume_bar_OnValueChanged"  Margin="3, 0, 0, 0" Width="147">
+                                        <Slider.Styles>
+                                                <Style Selector="Slider:horizontal">
+                                                        <Style Selector="^ Track">
+                                                                <Style Selector="^ Thumb">
+                                                                        <Setter Property="Height" Value="5"/>
+                                                                        <Setter Property="Width" Value="5"/>
+                                                                </Style>
+                                                        </Style>
+                                                </Style>
+                                        </Slider.Styles>
+                                </Slider>
+                        </StackPanel>
+                        <StackPanel x:Name="media_display_panel" Orientation="Horizontal" Margin="0,55,0,17">
+                                <TextBlock x:Name="current_display" Foreground="{DynamicResource ForegroundBrush}" FontSize="5" TextAlignment="Center" FontFamily="Arial" Margin="2.5, 0, 5, 0" Text="00:00" Height="6"/>
+                                <Slider x:Name="media_pos_bar" PointerPressed="Media_pos_bar_OnPointerPressed" PointerReleased="Media_pos_bar_OnPointerReleased" Minimum="0" Maximum="100" Width="144">
+                                        <Slider.Styles>
+                                                <Style Selector="Slider:horizontal">
+                                                        <Style Selector="^ Track">
+                                                                <Style Selector="^ Thumb">
+                                                                        <Setter Property="Height" Value="5"/>
+                                                                        <Setter Property="Width" Value="5"/>
+                                                                </Style>
+                                                        </Style>
+                                                </Style>
+                                        </Slider.Styles>
+                                </Slider>
+                                <TextBlock x:Name="total_display" Foreground="{DynamicResource ForegroundBrush}" FontSize="5" TextAlignment="Center" FontFamily="Arial" Margin="0, 0, 0, 0" Text="00:00" Height="6"/>
+                        </StackPanel>
+                        <StackPanel x:Name="media_controls" Orientation="Horizontal" Margin="0,63,0,0">
+                <Button x:Name="previous_song_btn" Click="Previous_song_btn_OnClick" BorderThickness="0" Background="Transparent" Height="20" Margin="-5, 0, 0, 0">
+                    <Image>
+                        <Image.Source>avares://Media Player/Assets/Light/previous.png</Image.Source>
+                    </Image>
+                </Button>
+                <Button x:Name="rewind_current_song_btn" Click="Rewind_current_song_btn_OnClick" BorderThickness="0" Height="20" Background="Transparent">
+                    <Image>
+                        <Image.Source>avares://Media Player/Assets/Light/rewind.png</Image.Source>
+                    </Image>
+                </Button>
+                <Button x:Name="repeat_btn" Click="Repeat_btn_OnClick" BorderThickness="0" Height="20" Background="Transparent">
+                    <Image>
+                        <Image.Source>avares://Media Player/Assets/Light/repeat_untriggered.png</Image.Source>
+                    </Image>
+                </Button>
+                <Button x:Name="pause_btn" BorderThickness="0" Height="20" Click="Pause_btn_OnClick" Background="Transparent">
+                    <Image>
+                        <Image.Source>avares://Media Player/Assets/Light/pause.png</Image.Source>
+                    </Image>
+                </Button>
+                <Button x:Name="shuffle_btn" BorderThickness="0" Height="20" Click="Shuffle_btn_OnClick" Background="Transparent">
+                    <Image>
+                        <Image.Source>avares://Media Player/Assets/Light/shuffle_untriggered.png</Image.Source>
+                    </Image>
+                </Button>
+                <Button x:Name="skip_song_btn" BorderThickness="0" Width="40" Click="Skip_song_btn_OnClick" Background="Transparent" Margin="10, 0, 0, 0" Height="20">
+                    <Image>
+                        <Image.Source>avares://Media Player/Assets/Light/skip.png</Image.Source>
+                    </Image>
+                </Button>
+            </StackPanel>
+                </Grid>
+        </Viewbox>
+</Window>

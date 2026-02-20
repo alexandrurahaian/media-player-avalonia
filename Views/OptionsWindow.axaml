@@ -1,0 +1,62 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        x:Class="Media_Player.Views.OptionsWindow"
+        Title="Options" Height="250" Width="250"
+        CanResize="False"
+        Icon="avares://Media Player/Assets/media_player.ico"
+        Background="{DynamicResource BackgroundBrush}"
+        ShowInTaskbar="False">
+    <Viewbox Stretch="Uniform">
+        <Grid Height="250" Width="250">
+            <StackPanel x:Name="options_stack" Orientation="Vertical" Height="230" VerticalAlignment="Center">
+                <StackPanel Height="15" Orientation="Horizontal">
+                    <TextBlock Foreground="{DynamicResource ForegroundBrush}" Text="Save opened files" FontSize="11" FontFamily="Arial" TextAlignment="Center" Margin="0, 0, 139.5, 0"/>
+                    <CheckBox Foreground="{DynamicResource ForegroundBrush}" x:Name="save_opened_files_checkbox" IsChecked="False" Click="Save_opened_files_checkbox_OnClick"/>
+                </StackPanel>
+                <StackPanel Margin="0, 5, 0, 0" Height="15" Orientation="Horizontal">
+                    <TextBlock Foreground="{DynamicResource ForegroundBrush}" Text="Resume media (videos only)" FontSize="11" FontFamily="Arial" TextAlignment="Center" Margin="0, 0, 88, 0"/>
+                    <CheckBox Foreground="{DynamicResource ForegroundBrush}" x:Name="resume_checkbox" IsChecked="False" Click="Resume_checkbox_OnClick"/>
+                </StackPanel>
+                <StackPanel Margin="0, 5, 0, 0" Height="15" Orientation="Horizontal">
+                    <TextBlock Foreground="{DynamicResource ForegroundBrush}" Text="Compact mode" FontSize="11" FontFamily="Arial" TextAlignment="Center" Margin="0, 0, 152.8, 0"/>
+                    <CheckBox Foreground="{DynamicResource ForegroundBrush}" x:Name="compact_mode_checkbox" IsChecked="False" Click="Compact_mode_checkbox_OnClick"/>
+                </StackPanel>
+                <StackPanel Margin="0, 5, 0, 0" Height="15" Orientation="Horizontal">
+                    <TextBlock Foreground="{DynamicResource ForegroundBrush}" Text="Discord Rich Presence" FontSize="11" FontFamily="Arial" TextAlignment="Center" Margin="0, 0, 115.5, 0"/>
+                    <CheckBox Foreground="{DynamicResource ForegroundBrush}" x:Name="drp_checkbox" IsChecked="True" Click="Drp_checkbox_OnClick"/>
+                </StackPanel>
+                <StackPanel x:Name="compact_aot_panel" Margin="0, 5, 0, 0" Height="15" IsVisible="False" Orientation="Horizontal">
+                    <TextBlock Foreground="{DynamicResource ForegroundBrush}" Text="Make compact panel always on top" FontSize="11" FontFamily="Arial" TextAlignment="Center" Margin="0, 0, 55.5, 0"/>
+                    <CheckBox Foreground="{DynamicResource ForegroundBrush}" x:Name="compact_always_on_top_check" IsChecked="False" Click="Compact_always_on_top_check_OnClick"/>
+                </StackPanel>
+                <StackPanel x:Name="theme_panel" Margin="0, 5, 0, 0" Height="15" IsVisible="True" Orientation="Horizontal">
+                    <TextBlock Foreground="{DynamicResource ForegroundBrush}" Text="Dark mode:" FontSize="11" FontFamily="Arial" TextAlignment="Center" Margin="0, 0, 171, 0"/>
+                    <CheckBox Foreground="{DynamicResource ForegroundBrush}" x:Name="dark_mode_check" IsChecked="False" Click="Dark_mode_check_OnClick"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0, 5, 0, 0">
+                    <TextBlock Foreground="{DynamicResource ForegroundBrush}" Text="Automatically create backups when importing" FontSize="11" FontFamily="Arial" TextAlignment="Center" Margin="0, 0, 7.5, 0"/>
+                    <CheckBox x:Name="auto_create_backups_check" IsChecked="True" Click="Auto_create_backups_check_OnClick" FontFamily="Arial" FontSize="11"  Foreground="{DynamicResource ForegroundBrush}"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0, 5, 0, 0">
+                    <TextBlock Foreground="{DynamicResource ForegroundBrush}" Text="Automatically remove old backups" FontSize="11" FontFamily="Arial" TextAlignment="Center"/>
+                    <CheckBox x:Name="auto_remove_backups" IsChecked="False" Click="Auto_remove_backups_OnClick" FontFamily="Arial" FontSize="11" Margin="61, 0, 0, 0"/>
+                </StackPanel>
+                <StackPanel x:Name="lifespan_panel" Orientation="Horizontal" Margin="0, 5, 0, 0" IsVisible="False">
+                    <TextBlock FontFamily="Arial" FontSize="11" Text="Delete backups older than: " Foreground="{DynamicResource ForegroundBrush}"/>
+                    <TextBox x:Name="backup_lifespan_box" Text="7" Margin="90, 0, 0, 0" FontFamily="Arial" FontSize="10" Background="{DynamicResource BackgroundBrush}" BorderBrush="{DynamicResource ForegroundBrush}" TextAlignment="Center" Foreground="{DynamicResource ForegroundBrush}" Width="26"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0, 5, 0, 0">
+                    <TextBlock Foreground="{DynamicResource ForegroundBrush}" Text="Automatically update app" FontSize="11" FontFamily="Arial" TextAlignment="Center"/>
+                    <CheckBox x:Name="auto_update_check" IsChecked="False" Click="Auto_update_check_OnClick" FontFamily="Arial" FontSize="11" Margin="104.5, 0, 0, 0"/>
+                </StackPanel>
+                <StackPanel x:Name="announce_new_updater_ver_panel" Orientation="Horizontal" Margin="0, 5, 0, 0" IsVisible="True">
+                    <TextBlock Foreground="{DynamicResource ForegroundBrush}" Text="Announce new updater version" FontSize="11" FontFamily="Arial" TextAlignment="Center"/>
+                    <CheckBox x:Name="announce_new_updater_ver" IsChecked="False" Click="Announce_new_updater_ver_OnClick" FontFamily="Arial" FontSize="11" Margin="76.5, 0, 0, 0"/>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+    </Viewbox>
+</Window>

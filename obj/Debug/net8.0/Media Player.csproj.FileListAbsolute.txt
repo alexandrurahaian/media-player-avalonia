@@ -1,0 +1,105 @@
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/Avalonia.Base.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/Avalonia.Controls.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/Avalonia.DesignerSupport.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/Avalonia.Dialogs.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/Avalonia.Markup.Xaml.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/Avalonia.Markup.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/Avalonia.Metal.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/Avalonia.MicroCom.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/Avalonia.OpenGL.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/Avalonia.Vulkan.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/Avalonia.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/Avalonia.Controls.ColorPicker.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/Avalonia.Desktop.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/Avalonia.Diagnostics.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/Avalonia.Fonts.Inter.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/Avalonia.FreeDesktop.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/Avalonia.Native.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/Avalonia.Remote.Protocol.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/Avalonia.Skia.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/Avalonia.Themes.Fluent.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/Avalonia.Themes.Simple.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/Avalonia.Win32.Automation.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/Avalonia.Win32.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/Avalonia.X11.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/CommunityToolkit.Mvvm.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/HarfBuzzSharp.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/MicroCom.Runtime.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/SkiaSharp.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/System.IO.Pipelines.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/Tmds.DBus.Protocol.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/win-arm64/native/av_libglesv2.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/win-x64/native/av_libglesv2.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/win-x86/native/av_libglesv2.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/osx/native/libAvaloniaNative.dylib
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/linux-arm/native/libHarfBuzzSharp.so
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/linux-arm64/native/libHarfBuzzSharp.so
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/linux-loongarch64/native/libHarfBuzzSharp.so
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/linux-musl-arm/native/libHarfBuzzSharp.so
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/linux-musl-arm64/native/libHarfBuzzSharp.so
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/linux-musl-loongarch64/native/libHarfBuzzSharp.so
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/linux-musl-riscv64/native/libHarfBuzzSharp.so
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/linux-musl-x64/native/libHarfBuzzSharp.so
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/linux-riscv64/native/libHarfBuzzSharp.so
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/linux-x64/native/libHarfBuzzSharp.so
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/linux-x86/native/libHarfBuzzSharp.so
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/osx/native/libHarfBuzzSharp.dylib
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/win-arm64/native/libHarfBuzzSharp.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/win-x64/native/libHarfBuzzSharp.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/win-x86/native/libHarfBuzzSharp.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/linux-arm/native/libSkiaSharp.so
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/linux-arm64/native/libSkiaSharp.so
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/linux-musl-x64/native/libSkiaSharp.so
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/linux-x64/native/libSkiaSharp.so
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/osx/native/libSkiaSharp.dylib
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/win-arm64/native/libSkiaSharp.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/win-x64/native/libSkiaSharp.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/win-x86/native/libSkiaSharp.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/obj/Debug/net8.0/Media Player.csproj.AssemblyReference.cache
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/obj/Debug/net8.0/Avalonia/Resources.Inputs.cache
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/obj/Debug/net8.0/Avalonia/resources
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/obj/Debug/net8.0/Media Player.GeneratedMSBuildEditorConfig.editorconfig
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/obj/Debug/net8.0/Media Player.AssemblyInfoInputs.cache
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/obj/Debug/net8.0/Media Player.AssemblyInfo.cs
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/obj/Debug/net8.0/Media Player.csproj.CoreCompileInputs.cache
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/obj/Debug/net8.0/Media Pl.6759EB6C.Up2Date
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/obj/Debug/net8.0/Media Player.genruntimeconfig.cache
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/DiscordRPC.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/ManagedBass.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/Microsoft.Data.Sqlite.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/Newtonsoft.Json.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/SQLitePCLRaw.batteries_v2.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/SQLitePCLRaw.core.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/SQLitePCLRaw.provider.e_sqlite3.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/browser-wasm/nativeassets/net8.0/e_sqlite3.a
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/linux-arm/native/libe_sqlite3.so
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/linux-arm64/native/libe_sqlite3.so
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/linux-armel/native/libe_sqlite3.so
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/linux-mips64/native/libe_sqlite3.so
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/linux-musl-arm/native/libe_sqlite3.so
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/linux-musl-arm64/native/libe_sqlite3.so
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/linux-musl-riscv64/native/libe_sqlite3.so
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/linux-musl-s390x/native/libe_sqlite3.so
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/linux-musl-x64/native/libe_sqlite3.so
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/linux-ppc64le/native/libe_sqlite3.so
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/linux-riscv64/native/libe_sqlite3.so
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/linux-s390x/native/libe_sqlite3.so
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/linux-x64/native/libe_sqlite3.so
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/linux-x86/native/libe_sqlite3.so
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/maccatalyst-arm64/native/libe_sqlite3.dylib
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/maccatalyst-x64/native/libe_sqlite3.dylib
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/osx-arm64/native/libe_sqlite3.dylib
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/osx-x64/native/libe_sqlite3.dylib
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/win-arm/native/e_sqlite3.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/win-arm64/native/e_sqlite3.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/win-x64/native/e_sqlite3.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/runtimes/win-x86/native/e_sqlite3.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/obj/Debug/net8.0/Media Player.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/obj/Debug/net8.0/refint/Media Player.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/obj/Debug/net8.0/Media Player.pdb
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/Media Player
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/Media Player.deps.json
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/Media Player.runtimeconfig.json
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/Media Player.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/Media Player.pdb
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/obj/Debug/net8.0/ref/Media Player.dll

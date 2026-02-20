@@ -1,0 +1,201 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Media_Player.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        x:Class="Media_Player.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="Media Player"
+        Height="550" Width="950"
+        Background="{DynamicResource BackgroundBrush}"
+        Foreground="{DynamicResource ForegroundBrush}"
+        Loaded="Control_OnLoaded"
+        PointerReleased="InputElement_OnPointerReleased"
+        >
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <DockPanel LastChildFill="False">
+        <Menu DockPanel.Dock="Top" Background="{DynamicResource BackgroundBrush}">
+            <MenuItem x:Name="file_menu_btn" Header="File" Foreground="{DynamicResource ForegroundBrush}">
+                <MenuItem x:Name="open_file_menu_btn" Foreground="{DynamicResource ForegroundBrush}" Background="{DynamicResource BackgroundBrush}" Header="Open File" Click="Open_file_menu_btn_OnClick">
+                    <MenuItem.Icon>
+                        <Image Source="avares://Media Player/Assets/file_go.png"></Image>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem x:Name="open_folder_menu_btn" Foreground="{DynamicResource ForegroundBrush}" Background="{DynamicResource BackgroundBrush}" Header="Open Folder" Click="Open_folder_menu_btn_OnClick">
+                    <MenuItem.Icon>
+                        <Image Source="avares://Media Player/Assets/folder_go.png"></Image>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem x:Name="clear_menu_btn" Foreground="{DynamicResource ForegroundBrush}" Background="{DynamicResource BackgroundBrush}" Header="Clear opened files" Click="Clear_menu_btn_OnClick">
+                    <MenuItem.Icon>
+                        <Image Source="avares://Media Player/Assets/bin_clear.png"></Image>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <Separator Foreground="{DynamicResource ForegroundBrush}" Background="{DynamicResource BackgroundBrush}"/>
+                <MenuItem x:Name="export_playlist_menu_btn" Foreground="{DynamicResource ForegroundBrush}" Background="{DynamicResource BackgroundBrush}" Header="Export playlist(s)" Click="Export_playlist_menu_btn_OnClick">
+                    <MenuItem.Icon>
+                        <Image Source="avares://Media Player/Assets/export.png"></Image>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem x:Name="export_statistics_menu_btn" Foreground="{DynamicResource ForegroundBrush}" Background="{DynamicResource BackgroundBrush}" Header="Export statistics" Click="Export_statistics_menu_btn_OnClick">
+                    <MenuItem.Icon>
+                        <Image Source="avares://Media Player/Assets/export_stats.png"></Image>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem x:Name="import_playlist_menu_btn" Foreground="{DynamicResource ForegroundBrush}" Background="{DynamicResource BackgroundBrush}" Header="Import playlist(s)" Click="Import_playlist_menu_btn_OnClick">
+                    <MenuItem.Icon>
+                        <Image Source="avares://Media Player/Assets/import.png"></Image>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem x:Name="import_statistics_menu_btn" Foreground="{DynamicResource ForegroundBrush}"  Background="{DynamicResource BackgroundBrush}" Header="Import statistics" Click="Import_statistics_menu_btn_OnClick">
+                    <MenuItem.Icon>
+                        <Image Source="avares://Media Player/Assets/import_stats.png"></Image>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <Separator Foreground="{DynamicResource ForegroundBrush}" Background="{DynamicResource BackgroundBrush}"/>
+                <MenuItem x:Name="make_backup_menu_btn" Foreground="{DynamicResource ForegroundBrush}" Background="{DynamicResource BackgroundBrush}" Header="Create a backup" Click="Make_backup_menu_btn_OnClick">
+                    <MenuItem.Icon>
+                        <Image Source="avares://Media Player/Assets/create_backup.png"></Image>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem x:Name="import_backup_menu_btn" Foreground="{DynamicResource ForegroundBrush}" Background="{DynamicResource BackgroundBrush}" Header="Import a backup" Click="Import_backup_menu_btn_OnClick">
+                    <MenuItem.Icon>
+                        <Image Source="avares://Media Player/Assets/import_backup.png"></Image>
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+            <MenuItem x:Name="options_menu_btn" Foreground="{DynamicResource ForegroundBrush}" Background="{DynamicResource BackgroundBrush}" Click="Options_menu_btn_OnClick" Header="Options">
+                <MenuItem x:Name="change_menu_btn" Foreground="{DynamicResource ForegroundBrush}" Background="{DynamicResource BackgroundBrush}" Header="Change Options" Click="Change_menu_btn_OnClick">
+                    <MenuItem.Icon>
+                        <Image Source="avares://Media Player/Assets/pencil.png"></Image>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem x:Name="clear_saved_options_menu_btn" Foreground="{DynamicResource ForegroundBrush}" Background="{DynamicResource BackgroundBrush}" Click="Clear_saved_options_menu_btn_OnClick" Header="Clear saved options">
+                    <MenuItem.Icon>
+                        <Image Source="avares://Media Player/Assets/bin_brush.png"></Image>
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+            <MenuItem Header="Playlists" Foreground="{DynamicResource ForegroundBrush}" Background="{DynamicResource BackgroundBrush}">
+                <MenuItem x:Name="open_playlist_menu_btn" Foreground="{DynamicResource ForegroundBrush}" Background="{DynamicResource BackgroundBrush}" Click="Open_playlist_menu_btn_OnClick" Header="View">
+                    <MenuItem.Icon>
+                        <Image Source="avares://Media Player/Assets/playlist_go.png"></Image>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem x:Name="return_menu_btn" Foreground="{DynamicResource ForegroundBrush}" Background="{DynamicResource BackgroundBrush}" Header="Return to media player" Click="Return_menu_btn_OnClick">
+                    <MenuItem.Icon>
+                        <Image Source="avares://Media Player/Assets/cross.png"></Image>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem x:Name="play_from_playlist_menu_btn" Foreground="{DynamicResource ForegroundBrush}" Background="{DynamicResource BackgroundBrush}" Header="Play from playlist" Click="Play_from_playlist_menu_btn_OnClick">
+                    <MenuItem.Icon>
+                        <Image Source="avares://Media Player/Assets/menu_play.png"></Image>
+                    </MenuItem.Icon>
+                </MenuItem>
+                </MenuItem>
+            <MenuItem x:Name="stats_menu_btn" Header = "Statistics" Foreground="{DynamicResource ForegroundBrush}" Background="{DynamicResource BackgroundBrush}">
+                <MenuItem x:Name="view_stats_menu_btn" Header="View" Foreground="{DynamicResource ForegroundBrush}" Background="{DynamicResource BackgroundBrush}" Click="View_stats_menu_btn_OnClick">
+                    <MenuItem.Icon>
+                        <Image Source="avares://Media Player/Assets/view_stats.png"></Image>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem x:Name="clear_stats_menu_btn" Header="Clear statistics" Foreground="{DynamicResource ForegroundBrush}" Background="{DynamicResource BackgroundBrush}" Click="Clear_stats_menu_btn_OnClick">
+                    <MenuItem.Icon>
+                        <Image Source="avares://Media Player/Assets/clear_stats.png"></Image>
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+            <MenuItem x:Name="info_menu_btn" Foreground="{DynamicResource ForegroundBrush}" Background="{DynamicResource BackgroundBrush}" Header="Help" Click="Info_menu_btn_OnClick"/>
+        </Menu>
+        
+        
+        <Viewbox Stretch="Uniform">
+            <Grid Width="950" Height="515">
+                <Canvas IsVisible="True" x:Name="media_controls">
+                    <TextBox x:Name="opened_searchbox" Foreground="{DynamicResource ForegroundBrush}" Background="{DynamicResource BackgroundBrush}" FontFamily="Arial" FontSize="13" TextAlignment="Center" TextChanged="Opened_searchbox_OnTextChanged" HorizontalAlignment="Center" VerticalAlignment="Top" Width="211" Canvas.Left="739" Canvas.Top="18" Height="17" UndoLimit="0"/>
+                    <ListBox x:Name="playlist_contents" Background="{DynamicResource BackgroundBrush}" SelectionChanged="Playlist_contents_OnSelectionChanged" Height="445" Width="211" HorizontalAlignment="Center" Canvas.Left="739" VerticalAlignment="Top" Canvas.Top="39">
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel />
+                            </ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+                        <ListBox.ItemContainerTheme>
+                            <ControlTheme TargetType="ListBoxItem">
+                                <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}"/>
+                            </ControlTheme>
+                        </ListBox.ItemContainerTheme>
+                    </ListBox>
+                    <TextBlock x:Name="playlist_items_display" Foreground="{DynamicResource ForegroundBrush}" TextAlignment="Center" Text="Items: 0" FontFamily="Arial" FontSize="12" Canvas.Left="739" Canvas.Top="488" HorizontalAlignment="Left" VerticalAlignment="Center" Width="211"/>
+                    <Canvas Height="318" Width="672" Canvas.Left="46" Canvas.Top="10" HorizontalAlignment="Left" VerticalAlignment="Center">
+                        <Image IsVisible="False" x:Name="audio_file_image_display" Width="252" Height="252" Canvas.Left="210" Source="avares://Media Player/Assets/Light/audio_file_image.png" Canvas.Top="33"/>
+                        <TextBlock IsVisible="False" x:Name="audio_file_extension_display" Foreground="{DynamicResource ForegroundBrush}" FontFamily="Segoe Inter" FontSize="35" TextAlignment="Left" Text="unknown" Canvas.Left="425" Canvas.Top="243" Height="40" Width="237" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                    </Canvas>
+                    <StackPanel x:Name="media_info_panel" Orientation="Vertical" Height="49" Width="632" Canvas.Left="66" Canvas.Top="333" HorizontalAlignment="Center" VerticalAlignment="Top">
+                        <TextBlock x:Name="media_title_display" Foreground="{DynamicResource ForegroundBrush}" FontFamily="Arial" FontWeight="Bold" FontSize="15" Text="No media file opened" TextAlignment="Center" Height="17"/>
+                        <TextBlock x:Name="playlist_display" Foreground="{DynamicResource ForegroundBrush}" IsVisible="True" IsEnabled="True" FontFamily="Arial" FontSize="11" TextAlignment="Center" Text="No playlist selected" Margin="0, 1, 0, 0" Height="17"/>
+                        <TextBlock x:Name="song_plays_display" Foreground="{DynamicResource ForegroundBrush}" IsVisible="False" IsEnabled="False" FontFamily="Arial" FontSize="11" TextAlignment="Center" Text="0 plays" Margin="0, 1, 0, 0" Height="17"/>
+                    </StackPanel>
+                    <StackPanel x:Name="playback_panel" Orientation="Vertical" Height="199" Width="46" HorizontalAlignment="Left" Canvas.Left="693" VerticalAlignment="Center" Canvas.Top="285">
+                        <TextBlock Text="Speed" TextAlignment="Center" FontFamily="Arial" FontSize="14" Foreground="{DynamicResource ForegroundBrush}"/>
+                        <Slider x:Name="playback_slider" Orientation="Vertical" Minimum="0.1" Maximum="2" Value="1" Height="157" Width="18" PointerReleased="Playback_slider_OnPointerReleased" ValueChanged="Playback_slider_OnValueChanged"/>
+                        <TextBlock x:Name="playback_speed_display" Text="1x" TextAlignment="Center" FontFamily="Arial" Margin="0, 12, 0, 0" FontSize="12" Foreground="{DynamicResource ForegroundBrush}" PointerReleased="Playback_speed_display_OnPointerReleased" PointerEntered="Playback_speed_display_OnPointerEntered" PointerExited="Playback_speed_display_OnPointerExited"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" x:Name="volume_panel" Height="23" Width="602" Canvas.Left="75" Canvas.Top="382" HorizontalAlignment="Center" VerticalAlignment="Top">
+                        <TextBlock x:Name="volume_display" Foreground="{DynamicResource ForegroundBrush}" Text="Volume: 15" FontSize="14" TextAlignment="Center" FontFamily="Arial" Height="18" Width="84"/>
+                        <Slider x:Name="volume_slider" ValueChanged="Volume_slider_OnValueChanged" Maximum="100" Minimum="0" SmallChange="1" Value="15" Width="468" Height="18"/>
+                        <Button x:Name="mute_unmute_btn" Width="47" Background="Transparent" Click="Mute_unmute_btn_OnClick" BorderThickness="0">
+                            <Button.Content>
+                                <Image Source="avares://Media Player/Assets/Light/unmute.png"/>
+                            </Button.Content>
+                        </Button>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" x:Name="media_positon_panel" Height="22" Width="594" Canvas.Left="106" Canvas.Top="419" HorizontalAlignment="Left" VerticalAlignment="Center">
+                        <TextBlock x:Name="current_pos_display" Foreground="{DynamicResource ForegroundBrush}" Text="00:00" FontFamily="Arial" FontSize="16" Width="39" Height="17"/>
+                        <Slider x:Name="media_position_slider" PointerReleased="Media_position_slider_OnPointerReleased" PointerPressed="Media_position_slider_OnPointerPressed" Minimum="0" Maximum="100" Value="0" Margin="15, 0, 0, 0" VerticalAlignment="Center" Width="443" Canvas.Left="120" Canvas.Top="376"/>
+                        <TextBlock x:Name="total_pos_display" Foreground="{DynamicResource ForegroundBrush}" Margin="15, 0, 0, 0" Text="00:00" FontFamily="Arial" FontSize="16" Width="78" Height="18"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" x:Name="playback_buttons_frame" Height="50" Width="568" Canvas.Left="98" Canvas.Top="459" HorizontalAlignment="Center" VerticalAlignment="Top">
+                        <Button x:Name="previous_song_btn" Click="Previous_song_btn_OnClick" BorderThickness="0" Width="55" Background="Transparent" Height="40">
+                            <Button.Content>
+                                <Image Source="avares://Media Player/Assets/Light/previous.png"></Image>
+                            </Button.Content>
+                        </Button>
+                        <Button x:Name="rewind_current_song_btn" Click="Rewind_current_song_btn_OnClick" BorderThickness="0" Width="55" Height="40" Background="Transparent" Margin="35, 0, 0, 0">
+                            <Button.Content>
+                                <Image Source="avares://Media Player/Assets/Light/rewind.png"></Image>
+                            </Button.Content>
+                        </Button>
+                        <Button x:Name="repeat_btn" Click="Repeat_btn_OnClick" BorderThickness="0" Width="55" Height="40" Background="Transparent" Margin="35, 0, 0, 0">
+                            <Button.Content>
+                                <Image Source="avares://Media Player/Assets/Light/repeat_untriggered.png"></Image>
+                            </Button.Content>
+                        </Button>
+                        <Button x:Name="pause_btn" BorderThickness="0" Width="55" Height="40" Click="Pause_btn_OnClick" Background="Transparent" Margin="35, 0, 0, 0">
+                            <Button.Content>
+                                <Image Source="avares://Media Player/Assets/Light/play.png"></Image>
+                            </Button.Content>
+                        </Button>
+                        <Button x:Name="shuffle_btn" BorderThickness="0" Width="55" Height="40" Click="Shuffle_btn_OnClick" Background="Transparent" Margin="35, 0, 0, 0">
+                            <Button.Content>
+                                <Image Source="avares://Media Player/Assets/Light/shuffle_untriggered.png"></Image>
+                            </Button.Content>
+                        </Button>
+                        <Button x:Name="skip_song_btn" BorderThickness="0" Width="55" Click="Skip_song_btn_OnClick" Background="Transparent" Height="40" Margin="100, 0, 0, 0">
+                            <Button.Content>
+                                <Image Source="avares://Media Player/Assets/Light/skip.png"></Image>
+                            </Button.Content>
+                        </Button>
+                    </StackPanel>
+                </Canvas>
+                <ContentControl Width="950" IsVisible="False" x:Name="page_display_frame"/>
+            </Grid>
+        </Viewbox>
+    </DockPanel>
+</Window>

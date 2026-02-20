@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AvaloniaProject">
+    <option name="projectPerEditor">
+      <map>
+        <entry key="App.axaml" value="Media Player.csproj" />
+        <entry key="Pages/PlaylistPage.axaml" value="Media Player.csproj" />
+        <entry key="Pages/PlaylistWindow.axaml" value="Media Player.csproj" />
+        <entry key="Themes/Dark.axaml" value="Media Player.csproj" />
+        <entry key="Themes/Light.axaml" value="Media Player.csproj" />
+        <entry key="Views/CompactWindow.axaml" value="Media Player.csproj" />
+        <entry key="Views/ExportWindow.axaml" value="Media Player.csproj" />
+        <entry key="Views/MainWindow.axaml" value="Media Player.csproj" />
+        <entry key="Views/MessageBox.axaml" value="Media Player.csproj" />
+        <entry key="Views/MessageBoxView.axaml" value="Media Player.csproj" />
+        <entry key="Views/OptionsWindow.axaml" value="Media Player.csproj" />
+        <entry key="Views/PlaylistEditPage.axaml" value="Media Player.csproj" />
+        <entry key="Views/SelectPlaylistWindow.axaml" value="Media Player.csproj" />
+        <entry key="Views/StatsWindow.axaml" value="Media Player.csproj" />
+      </map>
+    </option>
+  </component>
+</project>
