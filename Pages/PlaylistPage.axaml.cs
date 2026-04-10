@@ -89,7 +89,7 @@ public partial class PlaylistPage : UserControl
     private async void InputElement_OnKeyDown(object? sender, KeyEventArgs e)
     {
         MessageBox msg = new MessageBox();
-        if (e.Key == Key.Delete && opened_files_list.SelectedItems.Count > 0 && await msg.ShowAsync($"Are you sure you want to delete selected items?", "Deleting selected...", MessageBoxButton.YesNoCancel, MessageBoxIcon.Warning) == MessageBoxResult.Yes)
+        if (e.Key == Key.Delete && opened_files_list.SelectedItems.Count > 0 && await msg.ShowAsync("Deleting selected...", $"Are you sure you want to delete selected items?", MessageBoxButton.YesNoCancel, MessageBoxIcon.Warning) == MessageBoxResult.Yes)
         {
             for (int i = opened_files_list.SelectedItems.Count - 1; i >= 0; i--)
             {
@@ -105,11 +105,11 @@ public partial class PlaylistPage : UserControl
         {
             MessageBox msg = new MessageBox();
             string? selected_name = selected_item.Content.ToString().Split(" --- ")[0];
-            if (selected_name != null && await msg.ShowAsync($"Are you sure you wish to edit {selected_name}?", $"Editing {selected_name}", MessageBoxButton.YesNoCancel, MessageBoxIcon.Info) == MessageBoxResult.Yes )
+            if (selected_name != null && await msg.ShowAsync($"Editing {selected_name}", $"Are you sure you wish to edit {selected_name}?", MessageBoxButton.YesNoCancel, MessageBoxIcon.Info) == MessageBoxResult.Yes )
             {
                 PlaylistEditPage edit_page = new PlaylistEditPage(selected_name, opened_files_list.Items, this);
                 App c = App.Current as App;
-                edit_page.ShowDialog(c.GetMainWindow());
+                await edit_page.ShowDialog(c.GetMainWindow());
             }
         }
         else
@@ -125,7 +125,7 @@ public partial class PlaylistPage : UserControl
         {
             string ?selected_name = selected_item.Content.ToString().Split(" --- ")[0];
             MessageBox msg = new MessageBox();
-            if (selected_name != null && await msg.ShowAsync($"Are you sure you wish to remove the following playlist: {selected_name}? This is permanent!", $"Deleting {selected_name}", MessageBoxButton.OKCancel, MessageBoxIcon.Warning) == MessageBoxResult.Ok)
+            if (selected_name != null && await msg.ShowAsync($"Deleting {selected_name}", $"Are you sure you wish to remove the following playlist: {selected_name}? This is permanent!", MessageBoxButton.OKCancel, MessageBoxIcon.Warning) == MessageBoxResult.Ok)
             {
                 current_playlists.Items.Remove(current_playlists.SelectedItem);
                 PlaylistHandler.DeletePlaylist(selected_name);
@@ -134,7 +134,7 @@ public partial class PlaylistPage : UserControl
         }
         else
         {
-            MessageBox.Show("Please select a playlist first!");
+            MessageBox.Show("Warning", "Please select a playlist first!", MessageBoxButton.OK, MessageBoxIcon.Warning);
         }
     }
 
@@ -149,7 +149,7 @@ public partial class PlaylistPage : UserControl
                     MessageBox msg = new MessageBox();
                     string[] selected = selected_name.Split(" --- ");
                     selected_name = selected[0];
-                    if (await msg.ShowAsync($"Are you sure you wish to load the following playlist: {selected_name}?", $"Loading {selected_name}", MessageBoxButton.OKCancel, MessageBoxIcon.Warning) != MessageBoxResult.Ok)
+                    if (await msg.ShowAsync($"Loading {selected_name}", $"Are you sure you wish to load the following playlist: {selected_name}?", MessageBoxButton.OKCancel, MessageBoxIcon.Warning) != MessageBoxResult.Ok)
                     {
                         return;
                     }
@@ -187,7 +187,7 @@ public partial class PlaylistPage : UserControl
                                 main = $"{main}{file_path}\n";
                             }
 
-                            if (await msg.ShowAsync($"ATTENTION! {invalid_paths_found} INVALID PATHS DETECTED:\n{main}\n\n\nWould you like to automatically remove them?", $"{invalid_paths_found} invalid paths found.", MessageBoxButton.YesNo, MessageBoxIcon.Error) == MessageBoxResult.Yes)
+                            if (await msg.ShowAsync($"{invalid_paths_found} invalid paths found.", $"ATTENTION! {invalid_paths_found} INVALID PATHS DETECTED:\n{main}\n\n\nWould you like to automatically remove them?", MessageBoxButton.YesNo, MessageBoxIcon.Error) == MessageBoxResult.Yes)
                              {
                                 foreach (string invalid_path in invalid_paths)
                                 {
@@ -201,7 +201,7 @@ public partial class PlaylistPage : UserControl
                                 PlaylistHandler.SavePlaylist(new_obj);
                              }
                         }
-                       MessageBox.Show($"Successfully loaded {playlist.name}!", $"Loaded {playlist.name}", MessageBoxButton.OK, MessageBoxIcon.Info);
+                       MessageBox.Show($"Loaded {playlist.name}", $"Successfully loaded {playlist.name}!", MessageBoxButton.OK, MessageBoxIcon.Info);
 
                     }
                     else
@@ -211,12 +211,12 @@ public partial class PlaylistPage : UserControl
                 }
                 else
                 {
-                  MessageBox.Show($"Could not fetch name of selected item! Please try again!");
+                  MessageBox.Show("Error", "$Could not fetch name of selected item! Please try again!", MessageBoxButton.OK, MessageBoxIcon.Error);
                 }
             }
             else
             {
-               MessageBox.Show("Please select a playlist first!");
+               MessageBox.Show("Error", "Please select a playlist first!", MessageBoxButton.OK, MessageBoxIcon.Error);
             }
     }
 
@@ -312,7 +312,7 @@ public partial class PlaylistPage : UserControl
 
         if (NameContainsIllegalChars(playlist_name_box.Text))
         {
-            //MessageBox.Show($"Name contains illegal characters!", "Illegal characters found in name.", MessageBoxButton.OK, MessageBoxIcon.Error);
+            MessageBox.Show("Illegal characters found in name.", $"Name contains illegal characters!", MessageBoxButton.OK, MessageBoxIcon.Error);
             return;
         }
 
@@ -340,14 +340,14 @@ public partial class PlaylistPage : UserControl
         }
         else if (name_already_exists)
         {
-          MessageBox.Show($"{playlist_name_box.Text} already exists! Please chose a different name.", $"Playlist {playlist_name_box.Text} already exists.", MessageBoxButton.OK, MessageBoxIcon.Warning);
+          MessageBox.Show($"Playlist {playlist_name_box.Text} already exists.", $"{playlist_name_box.Text} already exists! Please chose a different name.", MessageBoxButton.OK, MessageBoxIcon.Warning);
         }
     }
 
     private async void Select_all_btn_OnClick(object? sender, RoutedEventArgs e)
     {
         MessageBox msg = new MessageBox();
-        if (await msg.ShowAsync($"Are you sure you wish to select all ({opened_files_list.Items.Count}) items?", $"Selecting {opened_files_list.Items.Count}...", MessageBoxButton.YesNoCancel, MessageBoxIcon.Warning) == MessageBoxResult.Yes)
+        if (await msg.ShowAsync($"Selecting {opened_files_list.Items.Count}...", $"Are you sure you wish to select all ({opened_files_list.Items.Count}) items?", MessageBoxButton.YesNoCancel, MessageBoxIcon.Warning) == MessageBoxResult.Yes)
         {
             opened_files_list.SelectAll();
         }
@@ -356,7 +356,7 @@ public partial class PlaylistPage : UserControl
     private async void Deselect_all_btn_OnClick(object? sender, RoutedEventArgs e)
     {
         MessageBox msg = new MessageBox();
-        if (await msg.ShowAsync($"Are you sure you wish to deselect all ({opened_files_list.SelectedItems.Count}) items?", $"Deselecting {opened_files_list.SelectedItems.Count}...", MessageBoxButton.YesNoCancel, MessageBoxIcon.Warning) == MessageBoxResult.Yes)
+        if (await msg.ShowAsync($"Deselecting {opened_files_list.SelectedItems.Count}...", $"Are you sure you wish to deselect all ({opened_files_list.SelectedItems.Count}) items?", MessageBoxButton.YesNoCancel, MessageBoxIcon.Warning) == MessageBoxResult.Yes)
         {
             opened_files_list.SelectedItems.Clear();
         }

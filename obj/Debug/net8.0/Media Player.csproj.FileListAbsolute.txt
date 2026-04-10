@@ -103,3 +103,5 @@
 /home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/Media Player.dll
 /home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/Media Player.pdb
 /home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/obj/Debug/net8.0/ref/Media Player.dll
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/obj/Debug/net8.0/Media Player.sourcelink.json
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/Debug/net8.0/media.db

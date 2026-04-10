@@ -122,7 +122,7 @@ namespace Media_Player.Scripts
                 //MessageBox.Show(ex.Message);
             }
         }
-        public static List<PlaylistObject> LoadPlaylists()
+        public static List<PlaylistObject>? LoadPlaylists()
         {
             try
             {
@@ -151,7 +151,7 @@ namespace Media_Player.Scripts
             catch (Exception ex)
             {
                 //MessageBox.Show($"Could not fetch all playlists: {ex.Message}");
-                return new List<PlaylistObject>();
+                return null;
             }
         }
 

@@ -29,4 +29,16 @@
         <PackageReference Include="ManagedBass" Version="4.0.2" />
         <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.2" />
     </ItemGroup>
+    <ItemGroup>
+      <None Remove="libbass.so" />
+      <Resource Include="libbass.so">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </Resource>
+    </ItemGroup>
+    <ItemGroup>
+      <None Remove="media.db" />
+      <Content Include="media.db">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+    </ItemGroup>
 </Project>

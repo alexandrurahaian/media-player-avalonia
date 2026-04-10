@@ -90,7 +90,9 @@ public PlaylistEditPage(string playlist_name, ItemCollection opened_file_coll, P
                         new_item.Name = item.Name;
                         new_item.Content = item.Content;
                         new_item.Click += New_itemOnClick;
-                        new_item.Foreground = (Brush)Application.Current.Resources["ForegroundBrush"];
+                        new_item.Foreground = (MainWindow.sprite_path.ToLowerInvariant().Contains("light")
+                            ? Brushes.Black
+                            : Brushes.White);
                         add_song_list.Items.Add(new_item);
                     }
                 }
@@ -185,7 +187,7 @@ public PlaylistEditPage(string playlist_name, ItemCollection opened_file_coll, P
                     int amount_for_statistics = new_additions_string.Count - unchecked_items.Count;
 
                     MessageBox msg = new MessageBox();
-                    if (await msg.ShowAsync(changes, "Confirming changes...", MessageBoxButton.YesNo, MessageBoxIcon.Warning) == MessageBoxResult.Yes)
+                    if (await msg.ShowAsync("Confirming changes...", changes, MessageBoxButton.YesNo, MessageBoxIcon.Warning) == MessageBoxResult.Yes)
                     {
                         string name = fetched_playlist.name;
                         List<string> playlist_items = new List<string>();
@@ -216,14 +218,14 @@ public PlaylistEditPage(string playlist_name, ItemCollection opened_file_coll, P
                         main_page.GeneratePlaylist(edited_playlist);
                         fetched_playlist = edited_playlist;
                         StatisticsObject.TotalTracksInPlaylists = Math.Clamp(StatisticsObject.TotalTracksInPlaylists + amount_for_statistics, 0, int.MaxValue); // so it doesnt turn negative
-                        MessageBox.Show($"Completed edit of {name}!", "Completed playlist editing", MessageBoxButton.OK, MessageBoxIcon.Info);
+                        MessageBox.Show("Completed playlist editing", $"Completed edit of {name}!", MessageBoxButton.OK, MessageBoxIcon.Info);
                         this.Close();
                     }
                 }
                 else
                 {
                     MessageBox msg = new MessageBox();
-                    if (await msg.ShowAsync("No changes have been detected. Are you sure you wish to exit editing?", "No edits detected!", MessageBoxButton.OKCancel, MessageBoxIcon.Warning) == MessageBoxResult.Ok)
+                    if (await msg.ShowAsync("No edits detected!", "No changes have been detected. Are you sure you wish to exit editing?", MessageBoxButton.OKCancel, MessageBoxIcon.Warning) == MessageBoxResult.Ok)
                     {
                         this.Close();
                     }
@@ -233,7 +235,7 @@ public PlaylistEditPage(string playlist_name, ItemCollection opened_file_coll, P
 
     private async void Change_paths_btn_OnClick(object? sender, RoutedEventArgs e)
     {
-            if (playlist_contents.SelectedItems.Count <= 0) MessageBox.Show("Please select atleast 1 media element!");
+            if (playlist_contents.SelectedItems.Count <= 0) MessageBox.Show("Not enough media elements selected.", "Please select atleast 1 media element!", MessageBoxButton.OK, MessageBoxIcon.Warning);
             if (fetched_playlist == null) return;
 
             string confirmation_str = "Are you sure you wish to change the paths of the following files:\n";
@@ -243,7 +245,7 @@ public PlaylistEditPage(string playlist_name, ItemCollection opened_file_coll, P
             }
 
             MessageBox msg = new MessageBox();
-            if (await msg.ShowAsync(confirmation_str, "Replacing paths", MessageBoxButton.YesNoCancel, MessageBoxIcon.Warning) != MessageBoxResult.Yes) return;
+            if (await msg.ShowAsync("Replacing paths", confirmation_str, MessageBoxButton.YesNoCancel, MessageBoxIcon.Warning) != MessageBoxResult.Yes) return;
 
             OpenFolderDialog ofd = new OpenFolderDialog();
             ofd.Title = "Select a new folder";
@@ -274,7 +276,7 @@ public PlaylistEditPage(string playlist_name, ItemCollection opened_file_coll, P
             PlaylistHandler.DeletePlaylist(fetched_playlist.name);
             PlaylistHandler.SavePlaylist(edited_playlist);
             main_page.GeneratePlaylist(edited_playlist);
-            MessageBox.Show($"Completed edit of {fetched_playlist.name}!", "Completed playlist editing", MessageBoxButton.OK, MessageBoxIcon.Info);
+            MessageBox.Show("Completed playlist editing", $"Completed edit of {fetched_playlist.name}!", MessageBoxButton.OK, MessageBoxIcon.Info);
             this.Close();
     }
 }
