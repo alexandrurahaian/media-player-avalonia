@@ -61,6 +61,7 @@ public partial class MainWindow : Window
     public static string format = @"mm\:ss";
     public static string sprite_path = "/Light/";
     private static string loaded_file_path = string.Empty;
+    public static double media_frequency_playback = 48000;
 
     public readonly ImmutableList<string> VALID_FILE_EXTENSIONS =
         new List<string> { "mp3", "mp4", "m4a", "wav", "aac" }.ToImmutableList<string>();
@@ -86,6 +87,7 @@ public partial class MainWindow : Window
         Bass.Start();
         video_out_display = new MediaPlayer();
         video_out_display.Frequency = 48000;
+        video_out_display.Volume = volume_slider.Value / 100;
         if (!Directory.Exists(System.IO.Path.Combine(AppContext.BaseDirectory, "Backups")))
             Directory.CreateDirectory(System.IO.Path.Combine(AppContext.BaseDirectory, "Backups"));
 
@@ -149,7 +151,7 @@ public partial class MainWindow : Window
 
     private void Video_out_displayOnMediaFailed(object? sender, EventArgs e)
     {
-        //             MessageBox.Show($"Media failed because of: {e.ErrorException}");
+        MessageBox.Show("Media playback failed.", $"Could not play {playlist_contents.Items[current_file_index]}");   
     }
 
     private async void Control_OnLoaded(object? sender, RoutedEventArgs e)
@@ -385,7 +387,7 @@ public partial class MainWindow : Window
     public async Task PlayMedia(string media_file_name, bool overwrite = false, bool increment = true,
         bool auto_play = true)
     {
-        video_out_display.Frequency = 48000;
+        video_out_display.Frequency = media_frequency_playback;
         handling_media = true;
         StatisticsObject.TracksPlayed++;
         media_file_name = Path.GetFullPath(media_file_name);
@@ -429,7 +431,7 @@ public partial class MainWindow : Window
             media_title_display.Text = name;
         }
 
-        // video_out_display.Volume = volume_slider.Value / 100;
+        video_out_display.Volume = volume_slider.Value / 100;
 
         if (auto_play)
         {
@@ -487,8 +489,6 @@ public partial class MainWindow : Window
         playtime_watch.Start(); // starts the stopwatch to count the time playing songs
         handling_media = false;
         BoldenCurrentlyPlaying();
-        video_out_display.Frequency = 48000;
-        Console.WriteLine(video_out_display.Frequency);
         if (fetched_settings.drp)
         {
             DiscordRichPresenceHandler.UpdatePresence(song_plays_display.Text, media_title_display.Text,
@@ -1102,6 +1102,7 @@ public partial class MainWindow : Window
         {   
             video_out_display.Pause();
             video_out_display.Frequency = baseFrequency * playback_speed;
+            media_frequency_playback = video_out_display.Frequency;
             video_out_display.Play();
         }
     }
@@ -1217,7 +1218,7 @@ public partial class MainWindow : Window
                 }
                 else
                 {
-                  MessageBox.Show($"Something went wrong while attempting to fetch object at {current_file_index}", "Couldn't fetch object at index", MessageBoxButton.OK, MessageBoxIcon.Error);
+                  MessageBox.Show("Couldn't fetch object at index", $"Something went wrong while attempting to fetch object at {current_file_index}", MessageBoxButton.OK, MessageBoxIcon.Error);
                 }
             }
 
@@ -1294,7 +1295,7 @@ public partial class MainWindow : Window
             }
             else
             {
-               MessageBox.Show("Please add items before attempting to shuffle!", "No items to shuffle", MessageBoxButton.OK, MessageBoxIcon.Error);
+               MessageBox.Show("No items to shuffle", "Please add items before attempting to shuffle!", MessageBoxButton.OK, MessageBoxIcon.Error);
             }
         }
     private void Shuffle_btn_OnClick(object? sender, RoutedEventArgs e)
@@ -1306,7 +1307,7 @@ public partial class MainWindow : Window
             if (item.Content.ToString().Contains(media_title_display.Text))
             {
                 item.FontWeight = FontWeight.Bold;
-                break;
+                return;
             }
         }
     }
