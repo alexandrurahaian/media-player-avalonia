@@ -87,6 +87,8 @@ public partial class CompactWindow : Window
             Master = master_window;
             volume_bar.Value = Master.video_out_display.Volume * 100;
             volume_display.Text = $"Volume: {volume_bar.Value}";
+            media_pos_bar.AddHandler(PointerPressedEvent, Media_pos_bar_OnPointerPressed, RoutingStrategies.Bubble, handledEventsToo: true);
+            media_pos_bar.AddHandler(PointerReleasedEvent, Media_pos_bar_OnPointerReleased, RoutingStrategies.Bubble, handledEventsToo: true);
             InitColor();
         }
         catch (Exception e)
@@ -119,11 +121,13 @@ public partial class CompactWindow : Window
     {
         int volume = (int)volume_bar.Value;
         volume_display.Text = $"Volume: {volume}";
-        Master.video_out_display.Volume = volume_bar.Value / 100;
+        Master.volume_slider.Value = volume_bar.Value;
     }
-
+    
+    
     private void Media_pos_bar_OnPointerPressed(object? sender, PointerPressedEventArgs e)
     {
+        MainWindow.prev_state = MainWindow.current_state;
         MainWindow.current_state = PlayerState.Paused;
     }
 
@@ -145,6 +149,22 @@ public partial class CompactWindow : Window
     private void Repeat_btn_OnClick(object? sender, RoutedEventArgs e)
     {
         Master.ToggleRepeat();
+        if (MainWindow.is_looping)
+        {
+            repeat_btn.Content = new Image
+            {
+                Source = new Bitmap(AssetLoader.Open(new Uri(
+                    $"avares://Media Player/Assets{MainWindow.sprite_path}repeat_triggered.png", UriKind.RelativeOrAbsolute)))
+            };
+        }
+        else
+        {
+            repeat_btn.Content = new Image
+            {
+                Source = new Bitmap(AssetLoader.Open(new Uri(
+                    $"avares://Media Player/Assets{MainWindow.sprite_path}repeat_untriggered.png", UriKind.RelativeOrAbsolute)))
+            };
+        }
     }
 
     private async void Pause_btn_OnClick(object? sender, RoutedEventArgs e)

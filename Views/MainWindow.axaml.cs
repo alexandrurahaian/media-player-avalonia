@@ -40,6 +40,7 @@ public partial class MainWindow : Window
     public static int media_volume = 15;
     public static int current_file_index = 0;
     public static PlayerState current_state = PlayerState.None;
+    public static PlayerState prev_state = current_state;
     private PlaylistPage playlist_page;
     private PlaylistObject? opened_playlist = null;
 
@@ -516,11 +517,17 @@ public partial class MainWindow : Window
         Console.WriteLine(current_state);
         //current_state = PlayerState.Playing;
         TimeSpan new_timespan = new TimeSpan();
-        if (current_state == PlayerState.Playing) video_out_display.Pause();
+        if (current_state == PlayerState.Playing)
+        {
+            video_out_display.Pause();
+            current_state = PlayerState.Paused;
+            prev_state = PlayerState.Playing;
+        }
         if (!compact_mode_enabled) new_timespan = CalculateNewTimespan();
-        else new_timespan = compact_window.CalculateNewTimespan();
+        else if (compact_mode_enabled && compact_window != null) new_timespan = compact_window.CalculateNewTimespan();
         video_out_display.Position = new_timespan;
         current_pos_display.Text = new_timespan.ToString(format);
+        current_state = prev_state;
         if (current_state == PlayerState.Playing)
         {
             update_seek_bar_thread = new Thread(UpdateVideoPositionBar);
@@ -529,7 +536,6 @@ public partial class MainWindow : Window
             video_out_display.Play();
         }
     }
-    PlayerState prev_state = current_state;
     private void Media_position_slider_OnPointerPressed(object? sender, PointerPressedEventArgs e)
     {
         prev_state = current_state;
@@ -539,8 +545,8 @@ public partial class MainWindow : Window
 
     private void Media_position_slider_OnPointerReleased(object? sender, PointerReleasedEventArgs e)
     {
-        current_state = prev_state;
         Seek();
+        current_state = prev_state;
     }
 
     private void Video_out_displayOnMediaLoaded(int obj)
