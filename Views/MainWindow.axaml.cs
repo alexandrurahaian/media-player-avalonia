@@ -1030,8 +1030,7 @@ public partial class MainWindow : Window
             Console.WriteLine("Not null");
             previous_order.Clear();
             is_shuffled = false;
-            shuffle_btn.Content = new Image
-                { Source = new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets{sprite_path}shuffle_untriggered.png", UriKind.RelativeOrAbsolute))) };
+            shuffle_btn.Content = IsDarkMode() ? ShuffleUntriggeredDark : ShuffleUntriggeredNormal`;
 
             LoadFiles(selected.playlist_items.ToArray());
             opened_playlist = selected;
