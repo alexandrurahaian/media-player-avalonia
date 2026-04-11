@@ -36,7 +36,7 @@
                         </StackPanel>
                         <StackPanel x:Name="media_display_panel" Orientation="Horizontal" Margin="0,55,0,17">
                                 <TextBlock x:Name="current_display" Foreground="{DynamicResource ForegroundBrush}" FontSize="5" TextAlignment="Center" FontFamily="Arial" Margin="2.5, 0, 5, 0" Text="00:00" Height="6"/>
-                                <Slider x:Name="media_pos_bar" PointerPressed="Media_pos_bar_OnPointerPressed" PointerReleased="Media_pos_bar_OnPointerReleased" Minimum="0" Maximum="100" Width="144">
+                                <Slider x:Name="media_pos_bar" Background="Transparent" PointerPressed="Media_pos_bar_OnPointerPressed" PointerReleased="Media_pos_bar_OnPointerReleased" Minimum="0" Maximum="100" Width="144">
                                         <Slider.Styles>
                                                 <Style Selector="Slider:horizontal">
                                                         <Style Selector="^ Track">
