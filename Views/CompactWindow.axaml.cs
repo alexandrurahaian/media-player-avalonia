@@ -193,6 +193,7 @@ public partial class CompactWindow : Window
                     {
                         bool to_increment = (MainWindow.current_state == PlayerState.None) ? true : false;
                         await Master.PlayMedia(media_item.Tag.ToString(), increment: to_increment);
+                        Master.video_out_display.Frequency = MainWindow.media_frequency_playback;
                     }
                     else
                     {

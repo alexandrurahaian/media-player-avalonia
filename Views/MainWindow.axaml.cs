@@ -62,7 +62,7 @@ public partial class MainWindow : Window
     public static string format = @"mm\:ss";
     public static string sprite_path = "/Light/";
     private static string loaded_file_path = string.Empty;
-    public static double media_frequency_playback = 48000;
+    public static double media_frequency_playback = 49000;
 
     public readonly ImmutableList<string> VALID_FILE_EXTENSIONS =
         new List<string> { "mp3", "mp4", "m4a", "wav", "aac" }.ToImmutableList<string>();
@@ -92,7 +92,7 @@ public partial class MainWindow : Window
     private static readonly Image RepeatUntriggeredDark = new Image { Source = new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets/Dark/repeat_untriggered.png"))) };
     private static readonly Image RepeatUntriggeredNormal = new Image { Source = new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets/Light/repeat_untriggered.png")))};
     private static readonly Image RepeatTriggeredDark = new Image {Source = new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets/Dark/repeat_triggered.png")))};
-    private static readonly Image RepeatTriggeredNormal = new Image {Source = new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets/Dark/repeat_triggered.png")))};
+    private static readonly Image RepeatTriggeredNormal = new Image {Source = new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets/Light/repeat_triggered.png")))};
     
     // PREVIOUS
     private static readonly Image PreviousDark = new Image {Source = new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets/Dark/previous.png")))};
@@ -122,7 +122,7 @@ public partial class MainWindow : Window
         
         InitializeComponent();
         Bass.Free();
-        Bass.Init(10, 48000);
+        Bass.Init(-1, 0, DeviceInitFlags.AudioTrack);
         for (int i = 0; i < Bass.DeviceCount; i++)
         {
             var info = Bass.GetDeviceInfo(i);
@@ -157,6 +157,7 @@ public partial class MainWindow : Window
             {
                 TimeSpan video_span = video_out_display.Position;
                 PlayMedia(fetched_media_data.fetched_path, true, true, false);
+                video_out_display.Frequency = MainWindow.media_frequency_playback;
                 video_out_display.Position = TimeSpan.FromSeconds(fetched_media_data.fetched_position);
                 media_position_slider.Value = (video_span.TotalSeconds / fetched_media_data.fetched_position) * 100;
                 Console.WriteLine(media_position_slider.Value);
@@ -429,7 +430,9 @@ public partial class MainWindow : Window
     public async Task PlayMedia(string media_file_name, bool overwrite = false, bool increment = true,
         bool auto_play = true)
     {
+        Console.WriteLine(video_out_display.Frequency);
         video_out_display.Frequency = media_frequency_playback;
+        Console.WriteLine(video_out_display.Frequency);
         handling_media = true;
         StatisticsObject.TracksPlayed++;
         media_file_name = Path.GetFullPath(media_file_name);
@@ -586,6 +589,7 @@ public partial class MainWindow : Window
 
     private void Video_out_displayOnMediaLoaded(int obj)
     {
+        video_out_display.Frequency = media_frequency_playback;
         double total_minutes = video_out_display.Duration.TotalMinutes;
         if (total_minutes >= 60)
         {
@@ -642,6 +646,7 @@ public partial class MainWindow : Window
             if (selected != null)
             {
                 await PlayMedia(selected.Tag.ToString(), overwrite: true, increment: increment);
+                video_out_display.Frequency = MainWindow.media_frequency_playback;
                 if (compact_mode_enabled && compact_window != null)
                 {
                     compact_window.current_display.Text = string.Format(format, 0);
@@ -768,7 +773,7 @@ public partial class MainWindow : Window
     public void Rewind()
     {
         current_state = PlayerState.Paused;
-        ActionMedia(false);
+        ActionMedia(true);
     }
 
     public void Previous()
@@ -1029,8 +1034,7 @@ public partial class MainWindow : Window
             Console.WriteLine("Not null");
             previous_order.Clear();
             is_shuffled = false;
-            shuffle_btn.Content = new Image
-                { Source = new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets{sprite_path}shuffle_untriggered.png", UriKind.RelativeOrAbsolute))) };
+            shuffle_btn.Content = IsDarkMode() ? ShuffleUntriggeredDark : ShuffleUntriggeredNormal;
 
             LoadFiles(selected.playlist_items.ToArray());
             opened_playlist = selected;
@@ -1117,10 +1121,8 @@ public partial class MainWindow : Window
             current_file_index = playlist_contents.SelectedIndex;
             current_state = PlayerState.Paused;
             PlayMedia(selected_item.Tag.ToString(), true, true);
-            pause_btn.Content = new Image
-            {
-                Source = new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets{sprite_path}pause.png", UriKind.RelativeOrAbsolute)))
-            };
+            video_out_display.Frequency = MainWindow.media_frequency_playback;
+            pause_btn.Content = IsDarkMode() ? PauseDark : PauseNormal;
         }
     }
 
@@ -1225,16 +1227,14 @@ public partial class MainWindow : Window
             if (current_file_index < playlist_contents.Items.Count)
             {
                 current_state = PlayerState.Playing;
-                pause_btn.Content = new Image
-                {
-                    Source = new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets{sprite_path}pause.png", UriKind.RelativeOrAbsolute)))
-                };
+                pause_btn.Content = IsDarkMode() ? PauseDark : PauseNormal;
                 ListBoxItem? media_item = playlist_contents.Items[current_file_index] as ListBoxItem;
 
                 if (media_item != null)
                 {
                     bool to_increment = (current_state == PlayerState.None) ? true : false;
                     await PlayMedia(media_item.Tag.ToString(), increment: to_increment);
+                    video_out_display.Frequency = MainWindow.media_frequency_playback;
                 }
                 else
                 {
@@ -1254,7 +1254,7 @@ public partial class MainWindow : Window
 
     private static bool IsDarkMode(string dir = "")
     {
-        return sprite_path.ToLower().Contains("dark") || dir.ToLower().Contains("dark");
+        return !string.IsNullOrEmpty(dir) ? dir.ToLower().Contains("dark") : sprite_path.ToLower().Contains("dark");
     }
     
 public void ShuffleMain()

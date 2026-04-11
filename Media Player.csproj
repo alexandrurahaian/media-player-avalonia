@@ -12,6 +12,12 @@
         <Folder Include="Models\"/>
         <AvaloniaResource Include="Assets\**"/>
         <AvaloniaResource Include="Themes\**\*.axaml"/>
+        <AvaloniaXaml Remove="Themes\Dark.axaml" />
+        <AvaloniaResource Include="Themes\Dark.axaml" />
+        <AvaloniaXaml Remove="Themes\Light.axaml" />
+        <AvaloniaResource Include="Themes\Light.axaml">
+          <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </AvaloniaResource>
     </ItemGroup>
     <ItemGroup>
         <PackageReference Include="Avalonia" Version="11.3.11"/>
