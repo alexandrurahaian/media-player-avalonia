@@ -235,3 +235,5 @@
 /home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/net8.0/linux-x64/libhostpolicy.so
 /home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/net8.0/linux-x64/libmscordaccore.so
 /home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/net8.0/linux-x64/libmscordbi.so
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/bin/net8.0/linux-x64/media.db
+/home/alex/Code/C#/App Ports/Ported/Media Player/Media Player/obj/net8.0/linux-x64/Media Player.sourcelink.json

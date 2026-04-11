@@ -11,10 +11,8 @@
         "dependencies": {
           "Avalonia": "11.3.11",
           "Avalonia.Desktop": "11.3.11",
-          "Avalonia.Diagnostics": "11.3.11",
           "Avalonia.Fonts.Inter": "11.3.11",
           "Avalonia.Themes.Fluent": "11.3.11",
-          "BASS": "2.4.12.1",
           "CommunityToolkit.Mvvm": "8.2.1",
           "DiscordRichPresence": "1.6.1.70",
           "ManagedBass": "4.0.2",
@@ -747,7 +745,6 @@
       },
       "Avalonia/11.3.11": {
         "dependencies": {
-          "Avalonia.BuildServices": "11.3.2",
           "Avalonia.Remote.Protocol": "11.3.11",
           "MicroCom.Runtime": "0.11.0"
         },
@@ -798,14 +795,6 @@
           }
         }
       },
-      "Avalonia.Angle.Windows.Natives/2.1.25547.20250602": {},
-      "Avalonia.BuildServices/11.3.2": {},
-      "Avalonia.Controls.ColorPicker/11.3.11": {
-        "dependencies": {
-          "Avalonia": "11.3.11",
-          "Avalonia.Remote.Protocol": "11.3.11"
-        }
-      },
       "Avalonia.Desktop/11.3.11": {
         "dependencies": {
           "Avalonia": "11.3.11",
@@ -819,13 +808,6 @@
             "assemblyVersion": "11.3.11.0",
             "fileVersion": "11.3.11.0"
           }
-        }
-      },
-      "Avalonia.Diagnostics/11.3.11": {
-        "dependencies": {
-          "Avalonia": "11.3.11",
-          "Avalonia.Controls.ColorPicker": "11.3.11",
-          "Avalonia.Themes.Simple": "11.3.11"
         }
       },
       "Avalonia.Fonts.Inter/11.3.11": {
@@ -875,10 +857,8 @@
           "Avalonia": "11.3.11",
           "HarfBuzzSharp": "8.3.1.1",
           "HarfBuzzSharp.NativeAssets.Linux": "8.3.1.1",
-          "HarfBuzzSharp.NativeAssets.WebAssembly": "8.3.1.1",
           "SkiaSharp": "2.88.9",
-          "SkiaSharp.NativeAssets.Linux": "2.88.9",
-          "SkiaSharp.NativeAssets.WebAssembly": "2.88.9"
+          "SkiaSharp.NativeAssets.Linux": "2.88.9"
         },
         "runtime": {
           "lib/net8.0/Avalonia.Skia.dll": {
@@ -898,15 +878,9 @@
           }
         }
       },
-      "Avalonia.Themes.Simple/11.3.11": {
-        "dependencies": {
-          "Avalonia": "11.3.11"
-        }
-      },
       "Avalonia.Win32/11.3.11": {
         "dependencies": {
-          "Avalonia": "11.3.11",
-          "Avalonia.Angle.Windows.Natives": "2.1.25547.20250602"
+          "Avalonia": "11.3.11"
         },
         "runtime": {
           "lib/net8.0/Avalonia.Win32.Automation.dll": {
@@ -932,12 +906,6 @@
           }
         }
       },
-      "BASS/2.4.12.1": {
-        "dependencies": {
-          "BASS.redist": "2.4.12.1"
-        }
-      },
-      "BASS.redist/2.4.12.1": {},
       "CommunityToolkit.Mvvm/8.2.1": {
         "runtime": {
           "lib/net6.0/CommunityToolkit.Mvvm.dll": {
@@ -948,7 +916,6 @@
       },
       "DiscordRichPresence/1.6.1.70": {
         "dependencies": {
-          "Microsoft.Win32.Registry": "4.5.0",
           "Newtonsoft.Json": "13.0.1"
         },
         "runtime": {
@@ -959,10 +926,6 @@
         }
       },
       "HarfBuzzSharp/8.3.1.1": {
-        "dependencies": {
-          "HarfBuzzSharp.NativeAssets.Win32": "8.3.1.1",
-          "HarfBuzzSharp.NativeAssets.macOS": "8.3.1.1"
-        },
         "runtime": {
           "lib/net8.0/HarfBuzzSharp.dll": {
             "assemblyVersion": "1.0.0.0",
@@ -977,9 +940,6 @@
           }
         }
       },
-      "HarfBuzzSharp.NativeAssets.macOS/8.3.1.1": {},
-      "HarfBuzzSharp.NativeAssets.WebAssembly/8.3.1.1": {},
-      "HarfBuzzSharp.NativeAssets.Win32/8.3.1.1": {},
       "ManagedBass/4.0.2": {
         "runtime": {
           "lib/net8.0/ManagedBass.dll": {
@@ -1014,13 +974,6 @@
           }
         }
       },
-      "Microsoft.NETCore.Platforms/2.0.0": {},
-      "Microsoft.Win32.Registry/4.5.0": {
-        "dependencies": {
-          "System.Security.AccessControl": "4.5.0",
-          "System.Security.Principal.Windows": "4.5.0"
-        }
-      },
       "Newtonsoft.Json/13.0.1": {
         "runtime": {
           "lib/netstandard2.0/Newtonsoft.Json.dll": {
@@ -1030,10 +983,6 @@
         }
       },
       "SkiaSharp/2.88.9": {
-        "dependencies": {
-          "SkiaSharp.NativeAssets.Win32": "2.88.9",
-          "SkiaSharp.NativeAssets.macOS": "2.88.9"
-        },
         "runtime": {
           "lib/net6.0/SkiaSharp.dll": {
             "assemblyVersion": "2.88.0.0",
@@ -1051,9 +1000,6 @@
           }
         }
       },
-      "SkiaSharp.NativeAssets.macOS/2.88.9": {},
-      "SkiaSharp.NativeAssets.WebAssembly/2.88.9": {},
-      "SkiaSharp.NativeAssets.Win32/2.88.9": {},
       "SQLitePCLRaw.bundle_e_sqlite3/2.1.11": {
         "dependencies": {
           "SQLitePCLRaw.lib.e_sqlite3": "2.1.11",
@@ -1067,9 +1013,6 @@
         }
       },
       "SQLitePCLRaw.core/2.1.11": {
-        "dependencies": {
-          "System.Memory": "4.5.3"
-        },
         "runtime": {
           "lib/netstandard2.0/SQLitePCLRaw.core.dll": {
             "assemblyVersion": "2.1.11.2622",
@@ -1103,18 +1046,6 @@
           }
         }
       },
-      "System.Memory/4.5.3": {},
-      "System.Security.AccessControl/4.5.0": {
-        "dependencies": {
-          "Microsoft.NETCore.Platforms": "2.0.0",
-          "System.Security.Principal.Windows": "4.5.0"
-        }
-      },
-      "System.Security.Principal.Windows/4.5.0": {
-        "dependencies": {
-          "Microsoft.NETCore.Platforms": "2.0.0"
-        }
-      },
       "Tmds.DBus.Protocol/0.21.2": {
         "dependencies": {
           "System.IO.Pipelines": "8.0.0"
@@ -1146,40 +1077,12 @@
       "path": "avalonia/11.3.11",
       "hashPath": "avalonia.11.3.11.nupkg.sha512"
     },
-    "Avalonia.Angle.Windows.Natives/2.1.25547.20250602": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-ZL0VLc4s9rvNNFt19Pxm5UNAkmKNylugAwJPX9ulXZ6JWs/l6XZihPWWTyezaoNOVyEPU8YbURtW7XMAtqXH5A==",
-      "path": "avalonia.angle.windows.natives/2.1.25547.20250602",
-      "hashPath": "avalonia.angle.windows.natives.2.1.25547.20250602.nupkg.sha512"
-    },
-    "Avalonia.BuildServices/11.3.2": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-qHDToxto1e3hci5YqbG9n0Ty8mlp3zBUN5wT66wKqaDVzXyQ0do3EnRILd4Ke9jpvsktaPpgE0YjEk7hornryQ==",
-      "path": "avalonia.buildservices/11.3.2",
-      "hashPath": "avalonia.buildservices.11.3.2.nupkg.sha512"
-    },
-    "Avalonia.Controls.ColorPicker/11.3.11": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-2i5dvZcizAtumywPRravU0/0lLsa8F+n3cTyt2ZpXAwnqnE+eeuozl9Q23YnE69BpROC5wXYrjogXhWcUPks4g==",
-      "path": "avalonia.controls.colorpicker/11.3.11",
-      "hashPath": "avalonia.controls.colorpicker.11.3.11.nupkg.sha512"
-    },
     "Avalonia.Desktop/11.3.11": {
       "type": "package",
       "serviceable": true,
       "sha512": "sha512-m60U1jV96RquwYGg4Pzwp0ENL1HUrM3YZLMCes0gWRn8x+webT9V4Wfs58MAdTOukXPpy9t1XhEd4NON674Wmw==",
       "path": "avalonia.desktop/11.3.11",
       "hashPath": "avalonia.desktop.11.3.11.nupkg.sha512"
-    },
-    "Avalonia.Diagnostics/11.3.11": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-gqKcPTGRZG/ocet5vOmQrIpf+gQU4mOS3mVwIisSv1GAKA/+JmNcnp5ouaKikLbdGt7Qcw2ZKl+daMws9y6/mg==",
-      "path": "avalonia.diagnostics/11.3.11",
-      "hashPath": "avalonia.diagnostics.11.3.11.nupkg.sha512"
     },
     "Avalonia.Fonts.Inter/11.3.11": {
       "type": "package",
@@ -1223,13 +1126,6 @@
       "path": "avalonia.themes.fluent/11.3.11",
       "hashPath": "avalonia.themes.fluent.11.3.11.nupkg.sha512"
     },
-    "Avalonia.Themes.Simple/11.3.11": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-vrCD6Kz4nm4dKA7j3s7nTLxdlsQ+ru7iv45FDwRfys0QhrKK4deq40RxUgfREGvFfCNMD2b9EEerieU3uFSTkw==",
-      "path": "avalonia.themes.simple/11.3.11",
-      "hashPath": "avalonia.themes.simple.11.3.11.nupkg.sha512"
-    },
     "Avalonia.Win32/11.3.11": {
       "type": "package",
       "serviceable": true,
@@ -1243,20 +1139,6 @@
       "sha512": "sha512-ZhNHTe8n0w7+Xkxgt13WidSZudHKiDQfDDv/jEDJ4ffdh6z4oKjkPrVUer0ECgEENOR2iCLvFNlaDi5glZ66SA==",
       "path": "avalonia.x11/11.3.11",
       "hashPath": "avalonia.x11.11.3.11.nupkg.sha512"
-    },
-    "BASS/2.4.12.1": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-zFuaBYGCLMMHGJQpTIAMaWDg8/0gkcKZu8DsCj+NteyNCo76lfLQ2JZyc9F2HCcmlgteutEmBaJYyi3e7FTRbw==",
-      "path": "bass/2.4.12.1",
-      "hashPath": "bass.2.4.12.1.nupkg.sha512"
-    },
-    "BASS.redist/2.4.12.1": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-GPdsT0LjryCjyf7iA0FLRqdULULAGUctgtN0eVyqVFIQINTTjwpk+9VaQo3y6VvnXc+G3slNnirXbYxRywZiAQ==",
-      "path": "bass.redist/2.4.12.1",
-      "hashPath": "bass.redist.2.4.12.1.nupkg.sha512"
     },
     "CommunityToolkit.Mvvm/8.2.1": {
       "type": "package",
@@ -1286,27 +1168,6 @@
       "path": "harfbuzzsharp.nativeassets.linux/8.3.1.1",
       "hashPath": "harfbuzzsharp.nativeassets.linux.8.3.1.1.nupkg.sha512"
     },
-    "HarfBuzzSharp.NativeAssets.macOS/8.3.1.1": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-jbtCsgftcaFLCA13tVKo5iWdElJScrulLTKJre36O4YQTIlwDtPPqhRZNk+Y0vv4D1gxbscasGRucUDfS44ofQ==",
-      "path": "harfbuzzsharp.nativeassets.macos/8.3.1.1",
-      "hashPath": "harfbuzzsharp.nativeassets.macos.8.3.1.1.nupkg.sha512"
-    },
-    "HarfBuzzSharp.NativeAssets.WebAssembly/8.3.1.1": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-loJweK2u/mH/3C2zBa0ggJlITIszOkK64HLAZB7FUT670dTg965whLFYHDQo69NmC4+d9UN0icLC9VHidXaVCA==",
-      "path": "harfbuzzsharp.nativeassets.webassembly/8.3.1.1",
-      "hashPath": "harfbuzzsharp.nativeassets.webassembly.8.3.1.1.nupkg.sha512"
-    },
-    "HarfBuzzSharp.NativeAssets.Win32/8.3.1.1": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-UsJtQsfAJoFDZrXc4hCUfRPMqccfKZ0iumJ/upcUjz/cmsTgVFGNEL5yaJWmkqsuFYdMWbj/En5/kS4PFl9hBA==",
-      "path": "harfbuzzsharp.nativeassets.win32/8.3.1.1",
-      "hashPath": "harfbuzzsharp.nativeassets.win32.8.3.1.1.nupkg.sha512"
-    },
     "ManagedBass/4.0.2": {
       "type": "package",
       "serviceable": true,
@@ -1335,20 +1196,6 @@
       "path": "microsoft.data.sqlite.core/10.0.2",
       "hashPath": "microsoft.data.sqlite.core.10.0.2.nupkg.sha512"
     },
-    "Microsoft.NETCore.Platforms/2.0.0": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-VdLJOCXhZaEMY7Hm2GKiULmn7IEPFE4XC5LPSfBVCUIA8YLZVh846gtfBJalsPQF2PlzdD7ecX7DZEulJ402ZQ==",
-      "path": "microsoft.netcore.platforms/2.0.0",
-      "hashPath": "microsoft.netcore.platforms.2.0.0.nupkg.sha512"
-    },
-    "Microsoft.Win32.Registry/4.5.0": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-+FWlwd//+Tt56316p00hVePBCouXyEzT86Jb3+AuRotTND0IYn0OO3obs1gnQEs/txEnt+rF2JBGLItTG+Be6A==",
-      "path": "microsoft.win32.registry/4.5.0",
-      "hashPath": "microsoft.win32.registry.4.5.0.nupkg.sha512"
-    },
     "Newtonsoft.Json/13.0.1": {
       "type": "package",
       "serviceable": true,
@@ -1369,27 +1216,6 @@
       "sha512": "sha512-cWSaJKVPWAaT/WIn9c8T5uT/l4ETwHxNJTkEOtNKjphNo8AW6TF9O32aRkxqw3l8GUdUo66Bu7EiqtFh/XG0Zg==",
       "path": "skiasharp.nativeassets.linux/2.88.9",
       "hashPath": "skiasharp.nativeassets.linux.2.88.9.nupkg.sha512"
-    },
-    "SkiaSharp.NativeAssets.macOS/2.88.9": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-Nv5spmKc4505Ep7oUoJ5vp3KweFpeNqxpyGDWyeEPTX2uR6S6syXIm3gj75dM0YJz7NPvcix48mR5laqs8dPuA==",
-      "path": "skiasharp.nativeassets.macos/2.88.9",
-      "hashPath": "skiasharp.nativeassets.macos.2.88.9.nupkg.sha512"
-    },
-    "SkiaSharp.NativeAssets.WebAssembly/2.88.9": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-kt06RccBHSnAs2wDYdBSfsjIDbY3EpsOVqnlDgKdgvyuRA8ZFDaHRdWNx1VHjGgYzmnFCGiTJBnXFl5BqGwGnA==",
-      "path": "skiasharp.nativeassets.webassembly/2.88.9",
-      "hashPath": "skiasharp.nativeassets.webassembly.2.88.9.nupkg.sha512"
-    },
-    "SkiaSharp.NativeAssets.Win32/2.88.9": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-wb2kYgU7iy84nQLYZwMeJXixvK++GoIuECjU4ECaUKNuflyRlJKyiRhN1MAHswvlvzuvkrjRWlK0Za6+kYQK7w==",
-      "path": "skiasharp.nativeassets.win32/2.88.9",
-      "hashPath": "skiasharp.nativeassets.win32.2.88.9.nupkg.sha512"
     },
     "SQLitePCLRaw.bundle_e_sqlite3/2.1.11": {
       "type": "package",
@@ -1425,27 +1251,6 @@
       "sha512": "sha512-FHNOatmUq0sqJOkTx+UF/9YK1f180cnW5FVqnQMvYUN0elp6wFzbtPSiqbo1/ru8ICp43JM1i7kKkk6GsNGHlA==",
       "path": "system.io.pipelines/8.0.0",
       "hashPath": "system.io.pipelines.8.0.0.nupkg.sha512"
-    },
-    "System.Memory/4.5.3": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-3oDzvc/zzetpTKWMShs1AADwZjQ/36HnsufHRPcOjyRAAMLDlu2iD33MBI2opxnezcVUtXyqDXXjoFMOU9c7SA==",
-      "path": "system.memory/4.5.3",
-      "hashPath": "system.memory.4.5.3.nupkg.sha512"
-    },
-    "System.Security.AccessControl/4.5.0": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-vW8Eoq0TMyz5vAG/6ce483x/CP83fgm4SJe5P8Tb1tZaobcvPrbMEL7rhH1DRdrYbbb6F0vq3OlzmK0Pkwks5A==",
-      "path": "system.security.accesscontrol/4.5.0",
-      "hashPath": "system.security.accesscontrol.4.5.0.nupkg.sha512"
-    },
-    "System.Security.Principal.Windows/4.5.0": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-U77HfRXlZlOeIXd//Yoj6Jnk8AXlbeisf1oq1os+hxOGVnuG+lGSfGqTwTZBoORFF6j/0q7HXIl8cqwQ9aUGqQ==",
-      "path": "system.security.principal.windows/4.5.0",
-      "hashPath": "system.security.principal.windows.4.5.0.nupkg.sha512"
     },
     "Tmds.DBus.Protocol/0.21.2": {
       "type": "package",
