@@ -29,12 +29,6 @@ build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 [/home/alex/Code/C\#/App Ports/Ported/Media Player/Media Player/Pages/PlaylistPage.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
-[/home/alex/Code/C\#/App Ports/Ported/Media Player/Media Player/Themes/Dark.axaml]
-build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
-
-[/home/alex/Code/C\#/App Ports/Ported/Media Player/Media Player/Themes/Light.axaml]
-build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
-
 [/home/alex/Code/C\#/App Ports/Ported/Media Player/Media Player/Views/CompactWindow.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
