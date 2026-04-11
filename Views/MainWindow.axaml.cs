@@ -73,6 +73,50 @@ public partial class MainWindow : Window
     public MediaPlayer video_out_display;
 
     private static List<ListBoxItem> _allItems = new List<ListBoxItem>();
+    
+    // UI BUTTONS
+    
+    // SHUFFLE
+    private static readonly Image ShuffleTriggeredDark = new Image {Source = new Bitmap(AssetLoader.Open(new Uri("avares://Media Player/Assets/Dark/shuffle_triggered.png")))};
+    private static readonly Image ShuffleTriggeredNormal = new Image {Source = new Bitmap(AssetLoader.Open(new Uri("avares://Media Player/Assets/Light/shuffle_triggered.png")))};
+    private static readonly Image ShuffleUntriggeredDark = new Image {Source = new Bitmap(AssetLoader.Open(new Uri("avares://Media Player/Assets/Dark/shuffle_untriggered.png")))};
+    private static readonly Image ShuffleUntriggeredNormal = new Image {Source = new Bitmap(AssetLoader.Open(new Uri("avares://Media Player/Assets/Light/shuffle_untriggered.png")))};
+    
+    // PAUSE
+    private static readonly Image PauseDark = new Image {Source = new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets/Dark/pause.png",  UriKind.Absolute)))};
+    private static readonly Image PauseNormal = new Image {Source = new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets/Light/pause.png",  UriKind.Absolute)))};
+    private static readonly Image PlayDark = new Image { Source = new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets/Dark/play.png",  UriKind.Absolute))) };
+    private static readonly Image PlayNormal = new Image { Source = new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets/Light/play.png",  UriKind.Absolute)))};
+    
+    // REPEAT
+    private static readonly Image RepeatUntriggeredDark = new Image { Source = new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets/Dark/repeat_untriggered.png"))) };
+    private static readonly Image RepeatUntriggeredNormal = new Image { Source = new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets/Light/repeat_untriggered.png")))};
+    private static readonly Image RepeatTriggeredDark = new Image {Source = new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets/Dark/repeat_triggered.png")))};
+    private static readonly Image RepeatTriggeredNormal = new Image {Source = new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets/Dark/repeat_triggered.png")))};
+    
+    // PREVIOUS
+    private static readonly Image PreviousDark = new Image {Source = new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets/Dark/previous.png")))};
+    private static readonly Image PreviousNormal = new Image {Source = new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets/Light/previous.png")))};
+    
+    // NEXT
+    private static readonly Image NextDark = new Image {Source = new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets/Dark/skip.png")))};
+    private static readonly Image NextNormal = new Image {Source = new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets/Light/skip.png")))};
+    
+    // REWIND
+    private static readonly Image RewindDark = new Image {Source = new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets/Dark/rewind.png")))};
+    private static readonly Image RewindNormal = new Image {Source = new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets/Light/rewind.png")))};
+    
+    // MUTE
+    private static readonly Image MuteDark = new Image {Source = new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets/Dark/mute.png")))};
+    private static readonly Image MuteNormal = new Image {Source = new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets/Light/mute.png")))};
+    private static readonly Image UnmuteDark = new Image {Source = new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets/Dark/unmute.png")))};
+    private static readonly Image UnmuteNormal = new Image {Source = new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets/Light/unmute.png")))};
+    
+    // AUDIO F IMAGE
+    private static readonly Bitmap AudioFDark = new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets/Dark/audio_file_image.png")));
+    private static readonly Bitmap AudioFNormal = new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets/Light/audio_file_image.png")));
+
+    
     public MainWindow()
     {
         
@@ -271,28 +315,25 @@ public partial class MainWindow : Window
 
     public void Shuffle() // shuffles playlist items using the fisher-yates shuffle
     {
-        if (!previous_order.Any())
+        if (previous_order.Count == 0)
         {
             previous_order.AddRange(playlist_contents.Items.Cast<ListBoxItem>());
         }
-
-        playlist_contents.Items.Clear();
         List<ListBoxItem> copy = new List<ListBoxItem>(previous_order);
-        for (int i = 0; i < previous_order.Count; i++)
+        
+        for (int i = copy.Count - 1; i > 0; i--)
         {
             int randInt = random.Next(i + 1);
             ListBoxItem temp = copy[i];
             copy[i] = copy[randInt];
             copy[randInt] = temp;
         }
-
+        
+        playlist_contents.Items.Clear();
+        
         foreach (ListBoxItem item in copy)
         {
-            ListBoxItem new_item = new ListBoxItem();
-            new_item.Name = item.Name;
-            new_item.Content = item.Content;
-            new_item.Tag = item.Tag;
-            playlist_contents.Items.Add(new_item);
+            playlist_contents.Items.Add(item);
         }
     }
 
@@ -482,10 +523,7 @@ public partial class MainWindow : Window
 
         Dispatcher.UIThread.Invoke(new Action(() =>
         {
-            pause_btn.Content = new Image
-            {
-                Source = new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets{sprite_path}pause.png",  UriKind.Absolute))),
-            };
+            pause_btn.Content = IsDarkMode() ? PauseDark : PauseNormal;
         }));
         playtime_watch.Start(); // starts the stopwatch to count the time playing songs
         handling_media = false;
@@ -514,8 +552,6 @@ public partial class MainWindow : Window
 
     public void Seek()
     {
-        Console.WriteLine(current_state);
-        //current_state = PlayerState.Playing;
         TimeSpan new_timespan = new TimeSpan();
         if (current_state == PlayerState.Playing)
         {
@@ -540,7 +576,6 @@ public partial class MainWindow : Window
     {
         prev_state = current_state;
         current_state = PlayerState.Paused; // stops the update thread
-       // current_state = prev_state;
     }
 
     private void Media_position_slider_OnPointerReleased(object? sender, PointerReleasedEventArgs e)
@@ -651,44 +686,35 @@ public partial class MainWindow : Window
 
     public void SwitchPlayColor(string dir)
     {
-        sprite_path = dir;
-        previous_song_btn.Content = new Image
-        {
-            Source = new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets{dir}previous.png")))
-        };
-        rewind_current_song_btn.Content = new Image
-        {
-            Source = new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets{dir}rewind.png")))
-        };
-        shuffle_btn.Content = new Image
-        {
-            Source = (!is_shuffled)
-                ? new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets{dir}shuffle_untriggered.png")))
-                : new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets{dir}shuffle_triggered.png")))
-        };
-        pause_btn.Content = new Image
-        {
-            Source = (current_state == PlayerState.Paused)
-                ? new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets{dir}pause.png")))
-                : new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets{dir}play.png")))
-        };
-        repeat_btn.Content = new Image
-        {
-            Source = (!is_looping)
-                ? new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets{dir}repeat_untriggered.png")))
-                : new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets{dir}repeat_triggered.png")))
-        };
-        skip_song_btn.Content = new Image
-        {
-            Source = new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets{dir}skip.png")))
-        };
-        mute_unmute_btn.Content = new Image
-        {
-            Source = ((int)video_out_display.Volume <= 0)
-                ? new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets{dir}unmute.png")))
-                : new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets{dir}mute.png")))
-        };
-        audio_file_image_display.Source = new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets{dir}audio_file_image.png")));
+        bool isDark = IsDarkMode(dir);
+
+        // Standard buttons
+        previous_song_btn.Content = !isDark ? PreviousNormal : PreviousDark;
+        rewind_current_song_btn.Content = !isDark ? RewindNormal : RewindDark;
+        skip_song_btn.Content = !isDark ? NextNormal : NextDark;
+
+        // Shuffle logic
+        shuffle_btn.Content = is_shuffled 
+            ? (!isDark ? ShuffleTriggeredNormal : ShuffleTriggeredDark) 
+            : (!isDark ? ShuffleUntriggeredNormal : ShuffleUntriggeredDark);
+
+        // Play/Pause logic
+        pause_btn.Content = (current_state == PlayerState.Playing)
+            ? (!isDark ? PauseNormal : PauseDark)
+            : (!isDark ? PlayNormal : PlayDark);
+
+        // Repeat logic
+        repeat_btn.Content = is_looping 
+            ? (!isDark ? RepeatTriggeredNormal : RepeatTriggeredDark) 
+            : (!isDark ? RepeatUntriggeredNormal : RepeatUntriggeredDark);
+
+        // Mute logic
+        mute_unmute_btn.Content = volume_slider.Value >= 1
+            ? (!isDark ? MuteNormal : MuteDark)
+            : (!isDark ? UnmuteNormal : UnmuteDark);
+
+        // Image Display
+        audio_file_image_display.Source = !isDark ? AudioFNormal : AudioFDark;
     }
 
     private void OnClosed(object? sender, EventArgs e)
@@ -1155,19 +1181,13 @@ public partial class MainWindow : Window
             media_volume = (int)volume_slider.Value;
             volume_slider.Value = 0;
             UpdateVolume();
-            mute_unmute_btn.Content = new Image()
-            {
-                Source = new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets{sprite_path}mute.png",  UriKind.RelativeOrAbsolute)))
-            };
+            mute_unmute_btn.Content = IsDarkMode() ? MuteDark : MuteNormal;
         }
         else if (volume_slider.Value < 1)
         {
             volume_slider.Value = media_volume;
             UpdateVolume();
-            mute_unmute_btn.Content = new Image()
-            {
-                Source = new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets{sprite_path}unmute.png", UriKind.RelativeOrAbsolute)))
-            };
+            mute_unmute_btn.Content = IsDarkMode() ? UnmuteDark : UnmuteNormal;
         }
     }
 
@@ -1184,18 +1204,12 @@ public partial class MainWindow : Window
     {
         if (!is_looping)
         {
-            repeat_btn.Content = new Image
-            {
-                Source = new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets{sprite_path}repeat_triggered.png", UriKind.RelativeOrAbsolute)))
-            };
+            repeat_btn.Content = IsDarkMode() ? RepeatTriggeredDark : RepeatTriggeredNormal;
             is_looping = true;
         }
         else
         {
-            repeat_btn.Content = new Image
-            {
-                Source = new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets{sprite_path}repeat_untriggered.png", UriKind.RelativeOrAbsolute)))
-            };
+            repeat_btn.Content = IsDarkMode() ? RepeatUntriggeredDark : RepeatUntriggeredNormal;
             is_looping = false;
         }
     }
@@ -1232,78 +1246,72 @@ public partial class MainWindow : Window
         else if (current_state == PlayerState.Playing)
         {
             current_state = PlayerState.Paused;
-            pause_btn.Content = new Image
-            {
-                Source = new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets{sprite_path}play.png",  UriKind.RelativeOrAbsolute)))
-            };
+            pause_btn.Content = IsDarkMode() ? PlayDark : PlayNormal;
             video_out_display.Pause();
             playtime_watch.Stop();
         }
     }
-    public void ShuffleMain()
-        {
-            if (playlist_contents.Items.Count > 0)
-            {
-                if (!is_shuffled)
-                {
-                    is_shuffled = true;
-                    string p = null;
-                    if (is_looping) p = loaded_file_path;
-                    Shuffle();
-                    if (is_looping)
-                    {
-                        int x = 0;
-                        foreach (ListBoxItem item in playlist_contents.Items)
-                        {
-                            if (!string.IsNullOrEmpty(p) && p.Contains(item.Content.ToString()))
-                            {
-                                current_file_index = x;
-                                break;
-                            }
-                            x++;
-                        }
-                    }
 
-                    shuffle_btn.Content = new Image
-                    {
-                        Source = new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets{sprite_path}shuffle_triggered.png",  UriKind.RelativeOrAbsolute)))
-                    };
-                }
-                else if (is_shuffled && previous_order.Count > 0)
-                {
-                    is_shuffled = false;
-                    string file_name = media_title_display.Text;
-                    int c = 0;
-                    foreach (ListBoxItem item in previous_order)
-                    {
-                        if (item.Content.ToString().Contains(file_name))
-                        {
-                            current_file_index = c;
-                            break;
-                        }
-                        Console.WriteLine(c);
-                        c++;
-                    }
-                    shuffle_btn.Content = new Image
-                    {
-                        Source = new Bitmap(AssetLoader.Open(new Uri($"avares://Media Player/Assets{sprite_path}shuffle_untriggered.png", UriKind.RelativeOrAbsolute)))
-                    };
-                    playlist_contents.Items.Clear();
-                    foreach (ListBoxItem prev_item in previous_order)
-                    {
-                        ListBoxItem new_item = new ListBoxItem();
-                        new_item.Name = prev_item.Name;
-                        new_item.Tag = prev_item.Tag;
-                        new_item.Content = prev_item.Content;
-                        playlist_contents.Items.Add(new_item);
-                    }
-                }
-            }
-            else
+    private static bool IsDarkMode(string dir = "")
+    {
+        return sprite_path.ToLower().Contains("dark") || dir.ToLower().Contains("dark");
+    }
+    
+public void ShuffleMain()
+{
+    if (playlist_contents.Items.Count == 0)
+    {
+        MessageBox.Show("No items to shuffle", "Please add items before attempting to shuffle!", MessageBoxButton.OK, MessageBoxIcon.Error);
+        return;
+    }
+
+    if (!is_shuffled)
+    {
+        is_shuffled = true;
+        string currentPath = is_looping ? loaded_file_path : null;
+
+        Shuffle();
+
+        if (is_looping && !string.IsNullOrEmpty(currentPath))
+        {
+            for (int i = 0; i < playlist_contents.Items.Count; i++)
             {
-               MessageBox.Show("No items to shuffle", "Please add items before attempting to shuffle!", MessageBoxButton.OK, MessageBoxIcon.Error);
+                var item = (ListBoxItem)playlist_contents.Items[i];
+                if (currentPath.Contains(item.Content.ToString()))
+                {
+                    current_file_index = i;
+                    break;
+                }
             }
         }
+        
+        shuffle_btn.Content = IsDarkMode() ? ShuffleTriggeredDark : ShuffleTriggeredNormal;
+    }
+    else if (is_shuffled && previous_order.Count > 0)
+    {
+        is_shuffled = false;
+        string currentTitle = media_title_display.Text;
+        
+        for (int i = 0; i < previous_order.Count; i++)
+        {
+            if (previous_order[i].Content.ToString().Contains(currentTitle))
+            {
+                current_file_index = i;
+                break;
+            }
+        }
+
+        shuffle_btn.Content = IsDarkMode() ? ShuffleUntriggeredDark : ShuffleUntriggeredNormal;
+        
+        playlist_contents.Items.Clear();
+        foreach (var oldItem in previous_order)
+        {
+            playlist_contents.Items.Add(oldItem);
+        }
+    }
+    
+    //GC.Collect(GC.MaxGeneration, GCCollectionMode.Aggressive, true);
+}
     private void Shuffle_btn_OnClick(object? sender, RoutedEventArgs e)
     {
         ShuffleMain();
